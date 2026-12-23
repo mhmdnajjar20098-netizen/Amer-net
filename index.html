@@ -1,35 +1,53 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تدريب أمير نت</title>
 <meta name="claude:search" content="تطبيق عربي للتحضير لامتحان أمير نت للغة الإنجليزية. فيه قاموس للكلمات المهمة بلعبة اختيار من أربعة، وخمسة امتحانات تجريبية تكيفية على ثلاثة أقسام (مفردات، إكمال جمل وقواعد، استيعاب المقروء) مع حساب العلامة من 50 إلى 150، وخيار بايلوت غير محتسب. Amirnet practice, vocabulary flashcards, adaptive mock test.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: one narrow column, big tappable answer buttons, RTL Arabic UI with LTR English content */
 :root{
   --bg:#F3F6F4; --card:#FFFFFF; --ink:#12201C; --muted:#5B6C66; --line:#D9E2DE;
-  --accent:#0E6B57; --accent-ink:#FFFFFF; --soft:#E2F1EC; --warm:#C9741C;
+  --accent:#0E6B57; --accent-ink:#FFFFFF; --warm:#C9741C;
   --good:#17803F; --good-bg:#DDF2E4; --bad:#B3392B; --bad-bg:#F8E1DD;
   --ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif; --en:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0E1614; --card:#16211E; --ink:#E5EEEA; --muted:#97A9A2; --line:#27362F;
-  --accent:#3CC9A3; --accent-ink:#06201A; --soft:#1B2D27; --warm:#E8A055;
+  --accent:#3CC9A3; --accent-ink:#06201A; --warm:#E8A055;
   --good:#5BD68C; --good-bg:#183326; --bad:#FF8E7E; --bad-bg:#3A1F1B; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1614; --card:#16211E; --ink:#E5EEEA; --muted:#97A9A2; --line:#27362F;
-  --accent:#3CC9A3; --accent-ink:#06201A; --soft:#1B2D27; --warm:#E8A055;
+  --accent:#3CC9A3; --accent-ink:#06201A; --warm:#E8A055;
   --good:#5BD68C; --good-bg:#183326; --bad:#FF8E7E; --bad-bg:#3A1F1B; color-scheme:dark}
+:root{--soft:color-mix(in srgb,var(--accent) 13%,var(--card))}
+:root[data-accent="blue"]{--accent:#2455C3;--accent-ink:#FFFFFF}
+:root[data-accent="purple"]{--accent:#6B4BC6;--accent-ink:#FFFFFF}
+:root[data-accent="orange"]{--accent:#B4541A;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme: dark){
+:root[data-accent="blue"]:not([data-theme="light"]){--accent:#8FB0FF;--accent-ink:#0A1633}
+:root[data-accent="purple"]:not([data-theme="light"]){--accent:#BBA7FF;--accent-ink:#1A0F3D}
+:root[data-accent="orange"]:not([data-theme="light"]){--accent:#F2A15F;--accent-ink:#2B1403}}
+:root[data-accent="blue"][data-theme="dark"]{--accent:#8FB0FF;--accent-ink:#0A1633}
+:root[data-accent="purple"][data-theme="dark"]{--accent:#BBA7FF;--accent-ink:#1A0F3D}
+:root[data-accent="orange"][data-theme="dark"]{--accent:#F2A15F;--accent-ink:#2B1403}
+html{font-size:calc(16px*var(--fs,1))}
+html[data-size="s"]{--fs:.9} html[data-size="l"]{--fs:1.15} html[data-size="xl"]{--fs:1.3}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--ar);font-size:16px;line-height:1.6;margin:0;
+body{background:var(--bg);color:var(--ink);font-family:var(--ar);font-size:1rem;line-height:1.6;margin:0;
   padding-block:12px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:720px;margin:0 auto}
+.wrap{max-width:980px;margin:0 auto}
+#app>section:not(.split){max-width:100%}
 .en{direction:ltr;text-align:left;font-family:var(--en)}
 h1,h2,h3{line-height:1.3;margin:0;text-wrap:balance}
 h1{font-size:1.6rem} h2{font-size:1.25rem} h3{font-size:1.05rem}
 p{margin:0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px 16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:1.15rem;color:var(--accent)}
-nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px}
+nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:10px}
 nav button{font:inherit;font-size:.92rem;border:0;background:none;color:var(--muted);padding:6px 14px;border-radius:7px;cursor:pointer;min-height:36px}
 nav button[aria-current="true"]{background:var(--card);color:var(--ink);font-weight:700}
 button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
@@ -61,7 +79,28 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
 .q{display:flex;flex-direction:column;gap:10px;padding-block:14px;border-top:1px solid var(--line)}
 .q:first-of-type{border-top:0;padding-top:0}
 .qtext{font-weight:500}
-.passage{background:var(--soft);border-radius:10px;padding:14px;line-height:1.7}
+.passage{background:var(--soft);border-radius:10px;padding:14px;line-height:1.7;align-self:start}
+.passage p+p{margin-top:.9em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:800px){.split{grid-template-columns:1fr}}
+.qnav{display:flex;gap:6px;flex-wrap:wrap}
+.qn{font:inherit;font-variant-numeric:tabular-nums;min-width:40px;min-height:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;position:relative}
+.qn.done{background:var(--soft);border-color:var(--accent)}
+.qn.cur{outline:3px solid var(--accent);outline-offset:1px;font-weight:700}
+.qn.flag::after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:9px;height:9px;border-radius:50%;background:var(--warm)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.examhead{position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgb(0 0 0 / .10)}
+.swatch{width:42px;height:42px;border-radius:50%;border:3px solid var(--card);background:var(--c);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.lvbars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lvbars small{display:block;color:var(--muted);margin-bottom:4px}
+.chart text{fill:var(--muted);font-family:var(--en);font-size:11px}
+.chart .v{fill:var(--ink);font-weight:600}
+.btn.danger{background:var(--bad-bg);color:var(--bad)}
+.base{text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.wf{font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;min-height:48px}
+.wf:focus{outline:3px solid var(--warm);outline-offset:2px}
+.search{font:inherit;width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--warm)}
 .score-big{font-size:3.4rem;font-weight:700;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
 .sec-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
@@ -75,11 +114,13 @@ summary{cursor:pointer;font-weight:500}
 .note{font-size:.88rem;color:var(--muted);border-inline-start:3px solid var(--warm);padding-inline-start:10px}
 .feedback{padding:10px 12px;border-radius:10px;background:var(--soft)}
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <header class="top">
     <div class="brand">تدريب أمير نت</div>
-    <nav id="nav" aria-label="التنقل"></nav>
+    <div class="row"><button class="chip" id="thbtn" data-toggletheme="1" aria-label="تبديل المظهر"></button><nav id="nav" aria-label="التنقل"></nav></div>
   </header>
   <main id="app" class="stack"></main>
 </div>
@@ -106,7 +147,867 @@ const RAW = [
 ["pragmatic","practical","عملي",3],["prevalent","widespread","سائد",3],["scrutinize","examine closely","يدقق",3],["skeptical","doubtful","مشكك",3],
 ["substantial","considerable","كبير",3],["trivial","unimportant","تافه",3],["undermine","weaken","يقوّض",3],["volatile","unstable","متقلب",3],["mundane","dull and ordinary","ممل ومعتاد",3]
 ];
-const WORDS = RAW.map((r,i)=>({id:i,w:r[0],syn:r[1],ar:r[2],lvl:r[3]}));
+const BIG=`#1
+absorb|soak up|يمتص
+accept|receive willingly|يقبل
+access|entry|وصول
+accompany|go with|يرافق
+accuse|blame|يتهم
+adapt|adjust|يتكيف
+admire|respect|يُعجب بـ
+admit|confess|يعترف
+adopt|take on|يتبنى
+advance|move forward|يتقدم
+affect|influence|يؤثر
+afford|have enough money for|يتحمل تكلفة
+alarm|frighten|يُفزع
+allow|permit|يسمح
+alter|change|يغيّر
+amaze|astonish|يُذهل
+announce|declare|يعلن
+annoy|irritate|يُزعج
+appear|seem|يبدو
+apply|request formally|يقدّم طلبا
+approach|come near|يقترب
+approve|agree to|يوافق على
+argue|quarrel|يجادل
+arrange|organize|يرتّب
+attach|fasten|يربط
+attempt|try|يحاول
+attract|draw|يجذب
+avoid|stay away from|يتجنب
+aware|conscious|واعٍ
+bare|uncovered|عارٍ
+bend|curve|ينحني
+blame|hold responsible|يلوم
+border|edge|حدود
+brave|courageous|شجاع
+breathe|inhale and exhale|يتنفس
+broad|wide|عريض
+budget|spending plan|ميزانية
+burden|heavy load|عبء
+capable|able|قادر
+cause|make happen|يسبب
+cease|stop|يتوقف
+celebrate|mark with a party|يحتفل
+character|personality|شخصية
+charge|ask as a price|يتقاضى
+cheat|deceive|يغش
+claim|state as true|يدّعي
+clear|obvious|جلي
+collapse|fall down|ينهار
+combine|join|يدمج
+complain|express dissatisfaction|يشتكي
+complete|finish|يكمل
+concern|worry|قلق
+confirm|verify|يؤكد
+consider|think about|يفكر في
+construct|build|يبني
+contain|hold|يحتوي
+continue|go on|يستمر
+contrast|difference|تباين
+convince|persuade|يقنع
+cooperate|work together|يتعاون
+cope|manage|يتدبر أمره
+costly|expensive|مكلف
+crowd|large group|حشد
+curious|eager to know|فضولي
+dare|have the courage|يجرؤ
+debate|discussion|نقاش
+decline|go down|يتراجع
+defeat|beat|يهزم
+defend|protect|يدافع
+delay|postpone|يؤجل
+demand|require|يطالب
+deny|say no to|ينكر
+depend|rely|يعتمد
+describe|portray|يصف
+deserve|merit|يستحق
+design|plan|يصمم
+destroy|ruin|يدمّر
+develop|grow|يطوّر
+device|gadget|جهاز
+disappear|vanish|يختفي
+discover|find|يكتشف
+display|show|يعرض
+distant|far|بعيد
+divide|split|يقسم
+doubt|uncertainty|شك
+dull|boring|ممل
+eager|keen|متحمس
+earn|gain by working|يكسب
+effect|result|تأثير
+effort|hard work|جهد
+emerge|come out|يظهر
+employ|hire|يوظف
+encourage|inspire|يشجع
+enormous|huge|هائل
+ensure|make certain|يضمن
+entire|whole|كامل
+equal|the same|متساوٍ
+escape|get away|يهرب
+estimate|guess|يقدّر
+event|occurrence|حدث
+exact|precise|مضبوط
+examine|inspect|يفحص
+exceed|go beyond|يتجاوز
+exist|be real|يوجد
+expand|grow bigger|يتوسع
+expense|cost|نفقة
+experience|knowledge from doing|خبرة
+explore|investigate|يستكشف
+expose|uncover|يعرّض ويكشف
+extend|stretch|يمدد
+extreme|very great|متطرف
+fade|grow dim|يتلاشى
+familiar|well known|مألوف
+fault|mistake|خطأ
+feature|characteristic|سمة
+fierce|violent|شرس
+figure|number|رقم
+fix|repair|يصلح
+flat|level|مسطح
+focus|concentrate|يركز
+force|strength|قوة
+forecast|predict|يتنبأ
+foreign|from another country|أجنبي
+former|previous|سابق
+fortune|luck|ثروة وحظ
+fragile|easily broken|هش
+freedom|liberty|حرية
+gather|collect|يجمع
+generous|giving|كريم
+genuine|real|أصلي
+grateful|thankful|ممتن
+grief|deep sadness|حزن
+growth|increase|نمو
+guarantee|promise|يضمن
+guilty|responsible for wrongdoing|مذنب
+habit|routine|عادة
+handle|deal with|يتعامل مع
+harm|injure|يؤذي
+hesitate|pause|يتردد
+honest|truthful|صادق
+hurry|rush|يسرع
+identify|recognize|يتعرف على
+ignore|pay no attention to|يتجاهل
+imagine|picture in the mind|يتخيل
+imply|suggest|يلمّح
+impress|affect strongly|يُبهر
+include|contain|يتضمن
+income|earnings|دخل
+increase|rise|يزداد
+indicate|point out|يشير
+influence|effect on|نفوذ
+inform|tell|يُبلغ
+injure|hurt|يُصيب
+insist|demand firmly|يُصرّ
+install|set up|يركّب
+instead|in place of|بدلا من
+intend|plan|ينوي
+interrupt|break in|يقاطع
+involve|include|يشمل
+issue|topic|قضية
+journey|trip|رحلة
+judge|decide|يحكم
+junior|younger in rank|مبتدئ
+knowledge|information|معرفة
+labor|work|عمل
+lack|shortage|نقص
+launch|start|يطلق
+lead|guide|يقود
+likely|probable|محتمل
+limit|restriction|حد
+loyal|faithful|مخلص
+major|main|رئيسي
+mention|refer to|يذكر
+merely|only|مجرد
+military|armed forces|عسكري
+mild|gentle|معتدل
+minor|small|ثانوي
+modern|up to date|حديث
+modest|humble|متواضع
+motive|reason|دافع
+narrow|not wide|ضيق
+native|local|محلي
+nearby|close|قريب
+neglect|ignore|يهمل
+neutral|impartial|محايد
+normal|usual|طبيعي
+notice|observe|يلاحظ
+obey|follow orders|يطيع
+object|oppose|يعترض
+observe|watch|يراقب
+obtain|get|يحصل على
+obvious|plain|بديهي
+occur|happen|يحدث
+offer|give|يقدّم
+operate|work|يشغّل
+opinion|view|رأي
+oppose|resist|يعارض
+option|choice|خيار
+origin|source|أصل
+otherwise|if not|وإلا
+outcome|result|حصيلة
+overcome|defeat|يتغلب على
+owe|be in debt|يدين بـ
+particular|specific|معيّن
+passage|short section of text|مقطع
+patient|calm|صبور
+perform|carry out|يؤدي
+period|time span|فترة
+permit|allow|يجيز
+phrase|group of words|عبارة
+pity|sympathy|شفقة
+plain|simple|بسيط
+policy|plan of action|سياسة
+possess|own|يملك
+pour|flow out|يصب
+praise|compliment|يمدح
+predict|foretell|يتنبأ بـ
+prefer|like better|يفضّل
+prepare|get ready|يجهز
+preserve|protect|يصون
+pressure|stress|ضغط
+prevent|stop|يمنع
+previous|earlier|سابق
+principle|rule|مبدأ
+priority|first concern|أولوية
+process|series of steps|عملية
+produce|make|ينتج
+profit|gain|ربح
+promote|advance|يروّج
+proof|evidence|دليل
+protect|guard|يحمي
+provide|supply|يوفر
+purpose|aim|غرض
+quarrel|argue|يتشاجر
+quote|repeat words|يقتبس
+raise|lift|يرفع
+range|variety|نطاق
+rare|uncommon|نادر
+rate|speed|معدل
+react|respond|يتفاعل
+recall|remember|يتذكر
+recent|new|حديث العهد
+recover|get better|يتعافى
+reduce|lessen|يقلل
+refer|mention|يشير إلى
+reflect|think deeply|يعكس
+refuse|decline|يرفض
+region|area|منطقة
+regret|feel sorry|يندم
+reject|turn down|يردّ
+relate|connect|يربط
+release|set free|يُفرج
+rely|depend|يتّكل
+remain|stay|يبقى
+remove|take away|يزيل
+repair|fix|يرمّم
+replace|substitute|يستبدل
+represent|stand for|يمثل
+require|need|يتطلب
+rescue|save|ينقذ
+resist|fight against|يقاوم
+resource|supply|مورد
+respond|answer|يستجيب
+restore|bring back|يستعيد
+retain|keep|يحتفظ
+reward|prize|مكافأة
+risk|danger|مخاطرة
+rough|not smooth|خشن
+route|path|طريق
+rude|impolite|وقح
+rural|of the countryside|ريفي
+sacrifice|give up|يضحي
+satisfy|please|يُرضي
+scarce|rare|شحيح
+scatter|spread|ينثر
+schedule|timetable|جدول
+search|look for|يبحث
+secure|safe|آمن
+seek|look for|يسعى
+sense|feeling|حاسة
+sensible|reasonable|عاقل
+serious|grave|جدي
+settle|resolve|يستقر
+severe|harsh|شديد
+shift|change|يتحول
+signal|sign|إشارة
+similar|alike|مشابه
+site|location|موقع
+skill|ability|مهارة
+slight|small|طفيف
+solid|firm|صلب
+solve|find an answer|يحل
+source|origin|مصدر
+spread|extend|ينتشر
+stable|steady|مستقر
+steady|constant|ثابت
+stick|attach|يلتصق
+stimulate|encourage|يحفز
+strict|severe|صارم
+struggle|fight|يكافح
+subject|topic|موضوع
+succeed|achieve a goal|ينجح
+sudden|unexpected|مفاجئ
+suffer|experience pain|يعاني
+suggest|propose|يقترح
+suitable|appropriate|مناسب
+supply|provide|يمد
+suppose|assume|يفترض
+surface|outside layer|سطح
+surround|encircle|يحيط
+survive|stay alive|ينجو
+suspect|doubt|يشتبه
+symbol|sign|رمز
+target|goal|هدف
+temper|mood|مزاج
+thorough|complete|شامل ودقيق
+threat|danger|تهديد
+tight|firm|مشدود
+tiny|very small|صغير جدا
+tolerate|put up with|يتحمل
+tool|instrument|أداة
+trace|track|يتتبع
+trade|commerce|تجارة
+tradition|custom|تقليد
+transfer|move|ينقل
+trend|tendency|اتجاه
+trust|confidence|ثقة
+typical|usual|نموذجي
+ultimate|final|نهائي
+unique|one of a kind|فريد
+unite|join together|يوحّد
+upset|distressed|منزعج
+urge|push|يحث
+useful|helpful|مفيد
+valid|acceptable|صالح
+value|worth|قيمة
+version|form|نسخة
+victim|injured person|ضحية
+view|opinion|وجهة نظر
+violent|aggressive|عنيف
+visible|can be seen|مرئي
+vital|essential|حيوي
+volunteer|offer to help|متطوع
+wander|roam|يتجول
+warn|alert|يحذر
+waste|use badly|يهدر
+weak|feeble|ضعيف
+weigh|measure heaviness|يزن
+welfare|well-being|رفاه
+wise|sensible|حكيم
+withdraw|pull back|ينسحب
+witness|see|يشهد
+yield|produce|يُنتج
+#2
+abolish|do away with|يلغي
+absurd|ridiculous|سخيف
+abstract|not concrete|مجرد
+accumulate|build up|يتراكم
+acknowledge|admit|يقرّ بـ
+acquire|obtain|يكتسب
+adjacent|next to|مجاور
+advocate|support publicly|يناصر
+aggressive|hostile|عدواني
+allocate|assign|يخصص
+alternative|other option|بديل
+amend|revise|يعدّل
+analyze|examine in detail|يحلل
+annual|yearly|سنوي
+apparent|clearly seen|ظاهر
+appreciate|value|يقدّر
+arise|come up|ينشأ
+assemble|put together|يجمّع
+assert|state firmly|يؤكد بقوة
+assess|evaluate|يقيّم
+assign|give a task|يكلّف
+assume|suppose|يفترض
+attain|achieve|يبلغ
+attribute|credit|ينسب
+authentic|genuine|أصيل
+authority|power|سلطة
+bias|prejudice|تحيّز
+bizarre|very strange|غريب
+bold|daring|جريء
+boost|increase|يرفع ويعزز
+brutal|cruel|وحشي
+capacity|ability to hold|سعة
+cautious|careful|حذر
+chaos|disorder|فوضى
+circumstance|condition|ظرف
+cite|quote|يستشهد
+clarify|make clear|يوضح
+commence|begin|يبدأ
+commit|pledge|يلتزم
+compatible|able to coexist|متوافق
+compensate|make up for|يعوّض
+competent|capable|كفء
+complex|complicated|معقد
+comply|obey|يمتثل
+comprehensive|thorough|شامل
+conceive|imagine|يتصور
+concise|brief|مختصر
+conclude|decide|يستنتج
+condemn|criticize strongly|يدين
+conduct|carry out|يجري
+confine|restrict|يحصر
+conflict|clash|صراع
+consent|permission|موافقة
+conserve|save|يحافظ على الموارد
+considerable|large|ملحوظ
+consistent|steady|متسق
+constant|unchanging|دائم
+constrain|limit|يقيّد
+consult|ask advice|يستشير
+consume|use up|يستهلك
+contemporary|modern|معاصر
+contend|compete|ينافس
+context|setting|سياق
+controversial|causing debate|مثير للجدل
+convey|communicate|ينقل
+correspond|match|يتطابق
+credible|believable|موثوق ومقنع
+criteria|standards|معايير
+cultivate|grow|يزرع
+curb|restrain|يكبح
+decay|rot|يتحلل
+decent|respectable|لائق
+dedicate|devote|يكرّس
+deduce|infer|يستخلص
+defy|resist openly|يتحدى
+deprive|take away from|يحرم
+derive|obtain from|يستمد
+detect|notice|يرصد
+deter|discourage|يردع
+detrimental|harmful|ضار
+devote|commit|يخصص
+dilemma|difficult choice|مأزق
+discard|throw away|يتخلص من
+discipline|control|انضباط
+discourage|put off|يثبّط
+discrete|separate|منفصل
+disperse|scatter|يتفرق
+displace|move out of place|يزيح
+dispute|argument|نزاع
+distinct|clearly different|متميز
+distort|twist|يشوّه
+distribute|hand out|يوزع
+diverse|varied|متنوع
+dominant|ruling|مهيمن
+dormant|inactive|خامل
+drastic|extreme|جذري
+dubious|doubtful|مشكوك فيه
+durable|long-lasting|متين
+dwell|live|يسكن
+eliminate|remove|يستبعد
+embrace|accept eagerly|يعتنق
+emphasize|stress|يشدد على
+enable|make possible|يمكّن
+encounter|meet|يصادف
+endeavor|attempt|يسعى بجهد
+endorse|support|يؤيد
+endure|tolerate|يصبر على
+enforce|impose|ينفّذ
+engage|involve|ينخرط
+enlarge|make bigger|يكبّر
+entitle|give a right|يخوّل
+equivalent|equal|مكافئ
+erode|wear away|يتآكل
+essence|core|جوهر
+establish|set up|يؤسس
+evaluate|assess|يقوّم
+eventually|in the end|في النهاية
+evolve|develop gradually|يتطور
+exaggerate|overstate|يبالغ
+exclude|leave out|يستثني
+exhaust|tire out|يستنزف
+exploit|take advantage of|يستغل
+external|outer|خارجي
+extract|pull out|يستخرج
+facilitate|make easier|يسهّل
+faculty|ability|ملكة
+fabricate|invent|يلفّق
+flaw|defect|عيب
+fluctuate|vary|يتذبذب
+forbid|prohibit|يحظر
+formulate|devise|يصوغ
+foster|encourage|يرعى
+fraud|deception|احتيال
+furthermore|moreover|علاوة على ذلك
+gap|space|فجوة
+generate|produce|يولّد
+glimpse|brief look|لمحة
+gradual|slow and steady|تدريجي
+grant|give|يمنح
+guideline|rule|إرشاد
+halt|stop|يوقف
+harsh|severe|قاسٍ
+hazard|danger|خطر
+hence|therefore|ومن ثم
+hierarchy|ranking|تسلسل هرمي
+highlight|emphasize|يسلّط الضوء
+hostile|unfriendly|معادٍ
+hypothesis|theory|فرضية
+identical|exactly alike|مطابق
+ideology|belief system|أيديولوجيا
+illustrate|show|يوضح بمثال
+immense|huge|شاسع
+impair|damage|يضعف
+implement|carry out|ينفذ
+implication|consequence|مغزى
+impose|force|يفرض
+incentive|motivation|حافز
+incident|event|واقعة
+incorporate|include|يدمج
+infer|conclude|يستنتج
+inflict|impose|يوقع
+initial|first|أولي
+innovation|new idea|ابتكار
+insight|deep understanding|بصيرة
+inspire|motivate|يلهم
+integrate|combine|يكامل
+integrity|honesty|نزاهة
+intense|extreme|شديد
+interpret|explain|يفسر
+interval|gap|فاصل
+intervene|step in|يتدخل
+intimate|close|حميم
+invalid|not valid|باطل
+invoke|call upon|يستحضر
+isolate|separate|يعزل
+justify|defend|يبرر
+legitimate|lawful|مشروع
+likewise|similarly|كذلك
+lucrative|profitable|مربح
+magnitude|size|حجم وأهمية
+manipulate|control|يتلاعب
+margin|edge|هامش
+mature|fully grown|ناضج
+mediate|settle between|يتوسط
+mere|nothing more than|مجرد
+migrate|move to another place|يهاجر
+minimize|reduce|يقلل إلى الحد الأدنى
+monitor|watch|يرصد
+motivate|inspire|يحفز
+mutual|shared|متبادل
+negligible|insignificant|ضئيل
+nevertheless|however|مع ذلك
+notion|idea|فكرة
+notorious|famous for something bad|سيئ السمعة
+novel|new|مستحدث
+obscure|unclear|غير معروف
+occupy|fill|يشغل
+offset|balance|يوازن
+ongoing|continuing|جارٍ
+output|production|إنتاج
+overlook|fail to notice|يغفل
+overwhelming|too strong|ساحق
+paradox|contradiction|مفارقة
+parallel|similar|مواز
+partial|incomplete|جزئي
+perceive|notice|يدرك
+persist|continue|يثابر
+perspective|point of view|منظور
+phenomenon|occurrence|ظاهرة
+plausible|believable|معقول
+plunge|fall sharply|يهبط
+portray|depict|يصوّر
+pose|present|يشكل
+potential|possible|إمكانية
+precede|come before|يسبق
+precise|exact|دقيق
+predominant|main|غالب
+presume|assume|يظن
+pretend|act falsely|يتظاهر
+primary|main|أساسي
+prohibit|forbid|يمنع قانونيا
+prominent|well known|بارز
+proportion|part|نسبة
+prospect|possibility|احتمال
+provoke|stir up|يستفز
+pursue|chase|يلاحق
+rational|reasonable|عقلاني
+recruit|enlist|يجنّد
+reinforce|strengthen|يدعّم
+relevant|related|ذو صلة
+remedy|cure|علاج
+render|make|يجعل
+renowned|famous|شهير
+repress|hold back|يقمع
+resemble|look like|يشبه
+reside|live|يقيم
+resolve|settle|يحسم
+restrain|hold back|يكبح
+restrict|limit|يحدّ من
+retrieve|get back|يسترجع
+reverse|turn around|يعكس
+rigid|stiff|جامد
+robust|strong|متين وقوي
+scarcely|hardly|بالكاد
+scope|extent|مدى
+sector|part|قطاع
+shrink|become smaller|ينكمش
+simulate|imitate|يحاكي
+solitary|alone|منفرد
+sophisticated|advanced|متطور
+spontaneous|unplanned|عفوي
+sporadic|occasional|متقطع
+stagnant|not moving|راكد
+stern|strict|حازم
+strive|try hard|يجتهد
+submit|hand in|يقدّم
+subsequent|following|لاحق
+subtle|delicate|خفي دقيق
+suffice|be enough|يكفي
+summarize|sum up|يلخص
+supplement|add to|يكمّل
+suppress|put down|يكبت
+survey|study|مسح
+susceptible|vulnerable|عرضة
+tackle|deal with|يعالج
+tangible|real|ملموس
+tentative|not final|مبدئي
+terminate|end|ينهي
+thrive|flourish|يزدهر
+transform|change completely|يحوّل
+transparent|clear|شفاف
+tremendous|enormous|جبار
+undergo|experience|يخضع لـ
+underlying|basic|كامن
+undertake|take on|يتعهد
+unify|unite|يوحّد
+universal|general|عالمي
+upgrade|improve|يرتقي
+utilize|use|يستخدم
+vast|very large|واسع جدا
+verify|confirm|يتحقق
+viable|workable|قابل للتطبيق
+vigorous|energetic|نشيط
+virtually|almost|فعليا
+vulnerable|exposed|معرّض للخطر
+whereas|while|بينما
+withstand|resist|يصمد
+#3
+abhor|hate|يمقت
+abrupt|sudden|حاد ومفاجئ
+acquiesce|agree reluctantly|يذعن
+acute|severe|حاد
+adept|skilled|بارع
+adhere|stick|يلتزم بـ
+adversary|opponent|خصم
+adverse|unfavorable|معاكس
+affluent|wealthy|ميسور
+aloof|distant|متحفظ
+amass|collect|يكدّس
+ample|plenty|وافر
+anecdote|short story|نادرة
+animosity|hostility|عداء
+anomaly|irregularity|شذوذ
+apathy|lack of interest|لامبالاة
+appease|calm|يهدّئ
+arduous|difficult|شاق
+articulate|express clearly|يعبّر بوضوح
+ascertain|find out|يتأكد
+aspire|aim|يطمح
+astute|clever|فطن
+audacious|bold|متهوّر الجرأة
+austere|severe|متقشف
+avid|enthusiastic|نهم
+backlash|strong reaction|رد فعل عنيف
+bewilder|confuse|يحيّر
+blunt|direct|فظ
+bolster|support|يعضد
+brevity|shortness|إيجاز
+bureaucracy|official procedures|بيروقراطية
+cherish|treasure|يعتز
+circumvent|avoid|يتحايل
+clandestine|secret|سري
+cohesive|united|متماسك
+collaborate|work together|يتشارك
+commend|praise|يثني
+compile|put together|يجمع ويؤلف
+complacent|self-satisfied|راضٍ عن نفسه
+concede|admit|يسلّم
+concur|agree|يتفق
+condone|excuse|يتغاضى
+confront|face|يجابه
+connotation|implied meaning|دلالة
+contemplate|think about|يتأمل
+contentious|argumentative|خلافي
+convene|gather|يعقد
+cordial|friendly|ودّي
+corroborate|confirm|يعزز بالأدلة
+covert|hidden|مستتر
+credulous|gullible|ساذج
+culminate|reach a peak|يبلغ ذروته
+cumbersome|clumsy|مرهق وثقيل
+curtail|cut short|يقلّص
+daunting|intimidating|مرعب
+debacle|disaster|إخفاق ذريع
+decipher|decode|يفك الشيفرة
+decree|order|مرسوم
+deem|consider|يعدّ
+defer|postpone|يرجئ
+deficiency|shortage|قصور
+deplete|use up|يستنفد
+deplore|condemn|يستنكر
+deprecate|disapprove|يستهجن
+despise|hate|يحتقر
+deteriorate|worsen|يتدهور
+devastate|destroy|يدمّر تماما
+devious|sneaky|ملتوٍ
+diligent|hardworking|مجتهد
+discern|perceive|يميّز
+discrepancy|difference|تناقض
+disdain|contempt|ازدراء
+disparity|inequality|تفاوت
+dissent|disagreement|معارضة
+diverge|split|يتباعد
+dogmatic|rigidly opinionated|متعصب لرأيه
+drawback|disadvantage|عيب ومساوئ
+eccentric|odd|غريب الأطوار
+elusive|hard to catch|عصيّ المنال
+embark|begin|يشرع
+eminent|famous|مرموق
+empirical|based on experience|تجريبي
+enigma|mystery|لغز
+ephemeral|short-lived|زائل
+erratic|unpredictable|غير منتظم
+eschew|avoid|ينأى عن
+evoke|bring to mind|يستحضر
+exemplify|illustrate|يجسّد
+exhaustive|complete|مستوفٍ
+exemplary|ideal|مثالي
+expedite|speed up|يعجّل
+explicit|clearly stated|صريح
+extravagant|wasteful|مسرف
+fastidious|hard to please|مدقق
+fervent|passionate|متقد
+flourish|thrive|يزدهر
+forfeit|lose|يخسر
+formidable|impressive|مهيب
+forsake|abandon|يتخلى
+futile|useless|عقيم
+gratify|please|يرضي
+gregarious|sociable|اجتماعي
+haphazard|random|عشوائي
+hypocrisy|insincerity|نفاق
+idle|inactive|عاطل
+impartial|fair|نزيه
+impede|obstruct|يعرقل
+impetus|driving force|زخم
+implicit|implied|ضمني
+inadvertent|unintentional|غير مقصود
+incessant|nonstop|متواصل
+incite|stir up|يحرّض
+inclined|likely|مائل
+incompatible|conflicting|متعارض
+indifferent|uninterested|غير مبالٍ
+indigenous|native|أصلي
+indispensable|essential|لا غنى عنه
+induce|cause|يحث
+inept|clumsy|عديم الكفاءة
+infamous|notorious|سيئ الصيت
+infringe|violate|ينتهك
+ingenious|clever|عبقري
+inhibit|restrain|يثبط
+innate|inborn|فطري
+innocuous|harmless|غير ضار
+insatiable|unable to be satisfied|لا يشبع
+intricate|complicated|معقد ودقيق
+inundate|flood|يغمر
+irrelevant|unrelated|غير ذي صلة
+jeopardize|endanger|يعرّض للخطر
+lament|mourn|يرثي
+lenient|merciful|متساهل
+lethargic|sluggish|كسول
+levy|impose|يفرض ضريبة
+linger|stay|يمكث
+lucid|clear|جليّ
+lukewarm|half-hearted|فاتر
+meager|scanty|هزيل
+mimic|imitate|يقلّد
+negligent|careless|مهمل
+nostalgia|longing for the past|حنين
+notable|remarkable|جدير بالذكر
+nurture|nourish|ينمّي
+oblivious|unaware|غافل
+obstinate|stubborn|عنيد
+ominous|threatening|نذير شؤم
+oppress|persecute|يضطهد
+ostentatious|showy|متباهٍ
+partisan|biased supporter|متحزب
+pending|awaiting|معلّق
+perpetual|endless|دائم
+pertinent|relevant|وثيق الصلة
+pervasive|widespread|متغلغل
+pinnacle|peak|قمة
+placid|calm|هادئ
+plight|difficult situation|محنة
+poignant|moving|مؤثر
+ponder|think over|يتروّى
+precarious|unstable|محفوف بالمخاطر
+precipitate|bring on|يعجّل
+predecessor|earlier holder|سلف
+prestigious|respected|مرموق
+profound|deep|عميق
+prolific|productive|غزير الإنتاج
+prudent|wise|حصيف
+quell|suppress|يخمد
+rebuke|scold|يوبّخ
+reckless|careless|متهور
+redundant|unnecessary|زائد
+refute|disprove|يدحض
+reluctance|unwillingness|إحجام
+remorse|guilt|ندم
+repel|drive away|يصد
+reprimand|scold|يؤنّب
+repudiate|reject|يتنصل من
+resilient|able to recover|قادر على التعافي
+resolute|determined|حازم
+retaliate|get revenge|ينتقم
+revere|admire deeply|يبجّل
+rigorous|strict|صارم ودقيق
+rudimentary|basic|بدائي
+sanction|approve|يجيز
+scarcity|shortage|ندرة
+serene|calm|صافٍ هادئ
+shrewd|clever|داهية
+solace|comfort|عزاء
+spur|encourage|يحفز
+squander|waste|يبدد
+staunch|loyal|ثابت الولاء
+stifle|suppress|يخنق
+stringent|strict|مشدد
+subdue|overcome|يخضع
+superficial|shallow|سطحي
+superfluous|unnecessary|فائض
+surmount|overcome|يذلل
+tedious|boring|مضجر
+tenacious|persistent|متشبث
+thwart|prevent|يحبط
+tranquil|peaceful|ساكن
+transient|temporary|عابر
+tribute|honor|تكريم
+ubiquitous|found everywhere|في كل مكان
+unanimous|in full agreement|بالإجماع
+unprecedented|never before seen|غير مسبوق
+unwarranted|unjustified|غير مبرر
+vanquish|defeat|يقهر
+venerable|respected|جليل
+verbose|wordy|مسهب
+vindicate|clear of blame|يبرّئ
+vivid|bright|حيّ
+wane|decrease|يتضاءل
+whimsical|playful|نزوي
+wield|use|يمسك ويستخدم
+wistful|longing|شاجٍ
+zeal|enthusiasm|حماسة`;
+(function(){let l=1;BIG.split("\n").forEach(line=>{line=line.trim();if(!line)return;if(line[0]==="#"){l=+line[1];return}
+  const p=line.split("|");if(p.length<3)return;RAW.push([p[0].trim(),p[1].trim(),p[2].trim(),l])})})();
+const WORDS=[];(function(){const seen=new Set();RAW.forEach(r=>{if(seen.has(r[0]))return;seen.add(r[0]);WORDS.push({id:WORDS.length,w:r[0],syn:r[1],ar:r[2],lvl:r[3]})})})();
 
 /* ---------- إكمال الجمل والقواعد: [الجملة, الصحيح, [خاطئة]] لكل مستوى ---------- */
 const SC_RAW = {
@@ -118,7 +1019,7 @@ const SC_RAW = {
 ["The meeting was ____ because the manager was sick.","postponed",["prepared","agreed","repeated"]],
 ["He is not only intelligent ____ also very kind.","but",["and","or","so"]],
 ["I would have called you if I ____ your number.","had known",["knew","know","have known"]],
-["The teacher asked the students to ____ their books.","open",["opening","opened","opens"]]],
+["The teacher asked the students to ____ their books.","open",["opening","opened","opens"]],["The shop assistant was very ____ and helped me find the right size.","helpful",["harmful","hopeless","hungry"]],["It is ____ to wear a seat belt in a car.","important",["importance","importantly","import"]],["My brother is ____ than me.","taller",["tallest","more tall","tall"]],["We were ____ because the train was two hours late.","annoyed",["annoying","annoy","annoys"]],["The children were so ____ that they fell asleep in the car.","exhausted",["energetic","curious","generous"]],["Please ____ the door when you leave.","close",["closing","to close","closed"]],["There isn't ____ milk in the fridge.","any",["some","many","few"]],["He apologized ____ forgetting my birthday.","for",["of","to","at"]]],
 2:[
 ["The company's profits ____ sharply after the new product was launched.","soared",["suffered","relied","hesitated"]],
 ["Despite the heavy rain, the match was not ____.","cancelled",["achieved","inhabited","predicted"]],
@@ -127,7 +1028,7 @@ const SC_RAW = {
 ["The new law will ____ into effect next month.","come",["go","take","make"]],
 ["Rarely ____ such a beautiful view.","have I seen",["I have seen","I saw","seen I"]],
 ["The more you practice, ____ you become.","the better",["better","the best","best"]],
-["She was ____ about the results, so she checked them twice.","cautious",["delighted","generous","fortunate"]]],
+["She was ____ about the results, so she checked them twice.","cautious",["delighted","generous","fortunate"]],["The scientist's discovery had a profound ____ on modern medicine.","impact",["intent","inquiry","impulse"]],["Employees are ____ to arrive on time every day.","expected",["expecting","expect","expectation"]],["The city council voted to ____ the old bridge rather than replace it.","renovate",["resign","reject","retreat"]],["It was a ____ decision, taken without any careful thought.","hasty",["wise","gradual","humble"]],["The lawyer's argument was so ____ that the jury had no doubts.","compelling",["compelled","compel","compellingly"]],["She is the only one who can ____ the dispute between the two companies.","settle",["suppress","stretch","spoil"]],["I wish I ____ more time to prepare for the interview.","had",["have","would have","will have"]],["The hotel offers a wide ____ of activities for guests.","range",["rank","rate","rule"]]],
 3:[
 ["The politician's vague answer only served to ____ the confusion.","exacerbate",["alleviate","terminate","illustrate"]],
 ["Had he listened to the warnings, the disaster ____ been avoided.","might have",["might","would","can have"]],
@@ -136,31 +1037,68 @@ const SC_RAW = {
 ["Her ____ attention to detail ensured that no error went unnoticed.","meticulous",["negligent","sporadic","trivial"]],
 ["The treaty was an ____ attempt to end a conflict that had lasted decades.","earnest",["apathetic","impulsive","redundant"]],
 ["Were it not for his support, I ____ the project.","would have abandoned",["will abandon","had abandoned","abandon"]],
-["Critics argue that the policy will ____ rather than solve the problem.","perpetuate",["resolve","simplify","dismantle"]]]
+["Critics argue that the policy will ____ rather than solve the problem.","perpetuate",["resolve","simplify","dismantle"]],["The CEO's ____ remarks angered shareholders who had expected an apology.","dismissive",["apologetic","affectionate","reverent"]],["The two theories are not mutually exclusive; in fact, they ____ each other.","complement",["compliment","contradict","eliminate"]],["After years of ____, the old factory was finally demolished.","neglect",["negotiation","nutrition","navigation"]],["She was so ____ that she refused to admit she had made a mistake.","obstinate",["amenable","humble","flexible"]],["The regulations are intentionally ____ to allow for different interpretations.","ambiguous",["explicit","rigid","transparent"]],["Not only ____ the exam, but he also received the highest score in the class.","did he pass",["he passed","he did pass","passed he"]],["The ____ of the evidence made it impossible for the court to reach a verdict.","paucity",["abundance","clarity","relevance"]],["Her argument, while eloquent, was ultimately ____ because it ignored the facts.","fallacious",["valid","rigorous","sound"]]]
 };
 const SC = [];
 Object.keys(SC_RAW).forEach(l=>SC_RAW[l].forEach((r,i)=>SC.push({id:l+"-"+i,lvl:+l,q:r[0],ans:r[1],wrong:r[2]})));
 
-/* ---------- الاستيعاب: فقرات حسب المستوى ---------- */
-const PASS = {
+/* ---------- إعادة الصياغة (Restatement): [الجملة, الأقرب في المعنى, [خاطئة]] ---------- */
+const RE_RAW={
 1:[
-{t:"Tom works in a small bakery. He wakes up at four every morning to prepare bread before the shop opens. Many customers come before work to buy fresh rolls and coffee. Tom enjoys his job, but he is often tired in the evening, so he goes to bed early.",
- qs:[["When does Tom wake up?","At 4 a.m.",["At 6 a.m.","At noon","At midnight"]],["Why does Tom go to bed early?","He is tired in the evening.",["He dislikes his job.","The shop opens late.","He has no customers."]],["What do customers buy?","Fresh rolls and coffee",["Only cakes","Only coffee","Bread for the evening"]]]},
-{t:"The library in our town has changed. It used to be open only five days a week, but now it opens every day. There is also a new room for children with games and colorful chairs. The librarian says the number of visitors has doubled since the changes.",
- qs:[["What is new in the library?","A children's room",["A bigger parking lot","A coffee shop","A new librarian"]],["How many days is the library open now?","Seven",["Five","Six","Four"]],["What happened to the number of visitors?","It doubled.",["It fell.","It stayed the same.","It tripled."]]]}],
+["Mark rarely eats breakfast.","Mark almost never has breakfast.",["Mark always eats breakfast.","Mark often eats a big breakfast.","Mark eats only breakfast."]],
+["The store closes at nine, so we must hurry.","We have to hurry because the store will close at nine.",["The store is closed, so we hurried.","We hurried although the store closes late.","The store opens at nine, so we must hurry."]],
+["Although it was cold, she went swimming.","She went swimming in spite of the cold.",["She went swimming because it was cold.","She did not swim because of the cold.","She went swimming after the cold ended."]],
+["He is too tired to drive.","He is so tired that he cannot drive.",["He is tired, but he can drive.","He is not tired enough to drive.","He drives when he is tired."]],
+["Nobody in the class passed the test.","All the students in the class failed the test.",["Some students passed the test.","Everybody passed the test easily.","Nobody took the test."]],
+["I'd rather stay home than go out tonight.","I prefer staying home to going out tonight.",["I must stay home tonight.","I'd rather go out than stay home.","I stayed home instead of going out last night."]],
+["She has been working here for ten years.","She started working here ten years ago and still does.",["She worked here for ten years but left.","She will work here for ten years.","She has just started working here."]],
+["The film was not as good as the book.","The book was better than the film.",["The film was better than the book.","The film and the book were equally good.","The book was not as long as the film."]]],
 2:[
-{t:"In recent years, urban gardening has grown popular in many large cities. Residents who lack private yards turn rooftops, balconies and vacant lots into small farms. Supporters say the gardens provide fresh vegetables, reduce summer heat and bring neighbours together. Critics, however, point out that soil in some city areas may be contaminated and that the produce is unlikely to feed a whole city.",
- qs:[["What is the main idea of the passage?","Urban gardening is popular but has limitations.",["Cities should ban private yards.","Vegetables grown in cities are always unsafe.","Rooftops are the only suitable place for farming."]],["According to the passage, what is one benefit of urban gardens?","They help neighbours connect.",["They eliminate the need for supermarkets.","They make city soil cleaner.","They raise rents."]],["What concern do critics raise?","Some soil may be contaminated.",["Gardens are too expensive.","Rooftops cannot hold plants.","Neighbours dislike gardens."]]]},
-{t:"Sleep researchers have long known that teenagers tend to go to bed late and wake up late. Studies suggest this is not simply laziness: during adolescence the body clock shifts, so teens do not feel sleepy until later in the evening. Several schools that moved their start time by an hour reported better attendance and fewer car accidents among students. Yet many parents worry that later schedules would disrupt after-school activities.",
- qs:[["The passage mainly discusses...","why teenagers' sleep patterns may justify later school hours",["how to make teenagers sleep early","the dangers of after-school activities","why parents dislike schools"]],["The word \"disrupt\" is closest in meaning to...","interfere with",["improve","replace","explain"]],["What happened in schools that changed their start times?","Attendance improved.",["Test scores fell sharply.","Parents cancelled activities.","Teenagers slept less."]]]},
-{t:"Bike-sharing programs let people rent a bicycle for a short trip and return it at any station. City officials claim the programs cut traffic and pollution. A recent survey, though, found that many users would otherwise have walked, not driven, so the effect on car use was smaller than expected. Even so, the programs have encouraged more people to exercise and have made short journeys cheaper.",
- qs:[["What did the survey find?","Many users would otherwise have walked.",["Most users used to drive.","Bike stations are too far apart.","The programs are too expensive."]],["The author's attitude toward the programs is...","balanced",["strongly critical","entirely enthusiastic","uninterested"]],["Which benefit is mentioned?","Cheaper short journeys",["Faster long journeys","Free bicycles","Lower taxes"]]]}],
+["Had I known about the delay, I would have taken the train.","Because I was unaware of the delay, I did not take the train.",["I knew about the delay, so I took the train.","I took the train because I knew about the delay.","I will take the train if there is a delay."]],
+["The manager insisted that the report be submitted by Friday.","The manager demanded that the report be handed in by Friday.",["The manager suggested submitting the report after Friday.","The manager refused to read the report on Friday.","The manager submitted the report on Friday."]],
+["Few people attended the lecture.","The lecture was poorly attended.",["The lecture was attended by many people.","A few people missed the lecture.","Everybody attended the lecture."]],
+["Unless you hurry, you will miss the bus.","If you do not hurry, you will miss the bus.",["If you hurry, you will miss the bus.","You will miss the bus even if you hurry.","You hurried, so you missed the bus."]],
+["Despite his lack of experience, he got the job.","He got the job even though he had little experience.",["He got the job because of his experience.","He lacked experience, so he did not get the job.","He got the job after gaining experience."]],
+["She denied having taken the money.","She said that she had not taken the money.",["She admitted taking the money.","She refused to take the money.","She promised to return the money."]],
+["It is said that the company will lay off workers.","The company is reported to be planning to dismiss workers.",["The company has said it will hire workers.","Workers say the company is closing.","Workers refused to leave the company."]],
+["He barely passed the exam.","He only just managed to pass the exam.",["He passed the exam easily.","He hardly took the exam.","He failed the exam by a small margin."]]],
 3:[
-{t:"The notion that economic growth inevitably improves well-being has been challenged by researchers who observe that, beyond a certain income threshold, additional wealth yields diminishing returns in happiness. Proponents of growth counter that such studies overlook the broader benefits of prosperity, including advances in healthcare and education that are not captured by self-reported happiness. The debate, therefore, hinges on what one chooses to measure.",
- qs:[["What does the passage suggest about the debate?","It depends on the criteria used.",["It has been settled by researchers.","It concerns only healthcare.","Growth proponents ignore all data."]],["\"Diminishing returns\" means...","progressively smaller benefit",["rapidly growing profit","sudden loss of wealth","unchanged benefit"]],["Proponents of growth claim that the studies...","ignore benefits not reflected in happiness surveys",["exaggerate healthcare progress","prove wealth causes sadness","use unreliable income data"]]]},
-{t:"Linguists have long debated whether the language one speaks shapes the way one thinks. The strong version of this hypothesis, which holds that language determines thought, has largely been discredited. A weaker version, however, has found support: speakers of languages that distinguish between shades of blue, for instance, tend to discriminate between those shades faster. Such findings suggest that language may nudge, rather than dictate, perception.",
- qs:[["Which statement best summarizes the passage?","Language probably influences perception without controlling it.",["Language fully determines thought.","Linguists agree that language does not matter.","Colors are named differently in every language."]],["\"Discredited\" is closest in meaning to...","rejected",["proven","ignored","updated"]],["What does the example of blue illustrate?","A modest effect of language on perception",["The failure of the weak hypothesis","That color vision is learned","The superiority of some languages"]]]}]
+["No sooner had the meeting begun than the power went out.","The power went out immediately after the meeting started.",["The meeting began after the power went out.","The meeting ended when the power went out.","The power went out long before the meeting."]],
+["Little did she suspect that her friend was lying.","She had no idea that her friend was lying.",["She suspected that her friend was lying a little.","She knew her friend was lying.","Her friend lied only a little."]],
+["The proposal, though ambitious, was deemed impractical.","Although the proposal was bold, it was judged unworkable.",["The proposal was considered ambitious and practical.","The proposal was rejected for being unambitious.","The proposal was practical but not bold."]],
+["Were it not for the grant, the research would have stalled.","The research continued only because of the grant.",["The research stalled even though there was a grant.","The research was stopped by the grant.","The grant was spent on stalled research."]],
+["He is by no means a novice.","He is certainly not a beginner.",["He is a beginner by choice.","He is almost a beginner.","He is rarely seen as an expert."]],
+["She took the criticism in her stride.","She accepted the criticism calmly.",["She walked away from the criticism.","She was deeply hurt by the criticism.","She ignored the person who criticized her."]],
+["The findings are at odds with earlier studies.","The findings contradict previous research.",["The findings confirm earlier studies.","The findings were published before earlier studies.","The findings are as strange as earlier studies."]],
+["Hardly any of the candidates met the requirements.","Almost none of the candidates met the requirements.",["Almost all the candidates met the requirements.","Some candidates hardly tried to meet the requirements.","The candidates met the requirements with difficulty."]]]
 };
+const RE=[];Object.keys(RE_RAW).forEach(l=>RE_RAW[l].forEach((r,i)=>RE.push({id:"e"+l+"-"+i,lvl:+l,q:r[0],ans:r[1],wrong:r[2]})));
+const RE_EXTRA=[[2, "Local officials have attributed the sharp decline in air pollution to the strict limits on traffic that were introduced in the city center two years ago.", "According to local officials, the introduction of strict traffic limits in the city center two years ago is the reason air pollution has fallen sharply.", ["Local officials believe that air pollution has fallen sharply because of traffic limits that they plan to introduce in the city center in two years.", "Local officials claim that the sharp decline in air pollution has led them to introduce strict limits on traffic in the city center.", "Local officials say that traffic limits in the city center have reduced air pollution, but that other areas of the city are still badly polluted."]], [2, "Although the museum had expected a modest turnout, the exhibition attracted so many visitors that the organizers were forced to extend its opening hours.", "The exhibition was far more popular than the museum had anticipated, so the organizers had to keep it open for longer.", ["The museum expected many visitors to the exhibition, but fewer came than the organizers had hoped, so opening hours were reduced.", "The organizers extended the opening hours of the museum in order to attract more visitors to a modest exhibition.", "The exhibition attracted a modest number of visitors, which was exactly what the museum had expected."]], [2, "Unlike his predecessor, who rarely consulted his staff, the new director makes a point of discussing every major decision with the people who will be affected by it.", "The new director, in contrast to the previous one, regularly seeks the views of those affected before making important decisions.", ["The new director rarely consults his staff, just as his predecessor did, before making important decisions.", "The previous director regularly sought the views of the staff, whereas the new director has never held a discussion with anyone.", "The new director discusses decisions with his staff only after they have been made and have already affected them."]], [2, "The company would have avoided bankruptcy had it not been for the sudden collapse of its largest customer, which accounted for nearly half of its revenue.", "The collapse of its biggest customer, which provided almost half of its income, caused the company to go bankrupt.", ["The company went bankrupt even though its largest customer, which provided almost half of its income, remained loyal.", "The company avoided bankruptcy because its largest customer, which provided almost half of its income, collapsed.", "The company will probably go bankrupt if its largest customer, which provides almost half of its income, collapses."]], [3, "Scarcely had the researchers announced their findings when several independent laboratories, which had been working on the same problem for years, challenged the methods on which the conclusions were based.", "Almost as soon as the researchers made their findings public, other laboratories that had long studied the same problem questioned the methods behind those conclusions.", ["Several independent laboratories had already challenged the research methods before the researchers finally announced the conclusions they had reached on the problem.", "The researchers announced their findings only after several laboratories that had worked for years on the problem had approved of the methods used.", "Soon after the researchers announced their findings, other laboratories repeated the experiment and confirmed that the conclusions were based on sound methods."]], [3, "Far from being the product of a sudden breakthrough, the theory emerged gradually from decades of patient observation, much of it carried out by amateurs whose contributions were long overlooked.", "The theory was not the result of a single sudden discovery but developed slowly from many years of careful observation, including work by amateurs that received little recognition for a long time.", ["The theory developed from a sudden breakthrough that amateurs achieved after decades of careful observation, work that professionals immediately recognized.", "Amateurs who observed patiently for decades were overlooked because the theory had emerged from a sudden breakthrough made by others.", "The theory emerged gradually, and its development depended mainly on professionals, since the amateurs' observations were too unreliable to be used."]], [3, "Critics of the reform contend that, rather than reducing inequality as its architects promised, it has merely shifted the burden from the wealthy to those who can least afford to bear it.", "According to opponents, the reform failed to make society more equal and instead placed the cost on the poorest people instead of on the rich.", ["Opponents argue that the reform has reduced inequality, as promised, by shifting the burden from those who cannot afford it to the wealthy.", "The architects of the reform promised to shift the burden to the poor, as critics have confirmed it has done.", "Critics claim that the reform has made little difference to anyone, as the burden has remained with the wealthy, just as before."]], [3, "Had the regulators intervened earlier, the collapse of the bank, which cost thousands of customers their savings, might well have been prevented, or at least considerably softened.", "The regulators did not act early enough; if they had, the bank's failure and the loss of customers' savings could possibly have been avoided or reduced.", ["The regulators intervened early enough to prevent the bank's collapse, but thousands of customers still lost their savings.", "If the regulators intervene earlier in the future, the collapse of banks that cost customers their savings may be prevented or reduced.", "The bank's collapse was caused by the regulators' decision to intervene, which cost thousands of customers their savings."]], [3, "Notwithstanding the committee's reservations about the cost, the proposal was approved by a narrow majority, largely because several members feared that further delay would jeopardize the entire project.", "Although the committee was worried about the expense, a slim majority approved the proposal, mainly because some members thought waiting longer would endanger the whole project.", ["The committee approved the proposal unanimously because the members had no concerns about the cost and wished to avoid any delay.", "Because of its concern about cost, the committee delayed the proposal, which a narrow majority believed would endanger the entire project.", "Several members voted against the proposal as they felt that its cost would be higher if the committee delayed the project further."]], [3, "The treaty, which was widely expected to end the hostilities, instead intensified them, since each side interpreted its ambiguous provisions as a license to pursue its own territorial claims.", "Contrary to expectations, the treaty made the conflict worse, because both sides read its unclear terms as permission to press their own claims to territory.", ["As expected, the treaty ended the conflict, since both sides agreed to abandon their territorial claims under its clear provisions.", "The treaty was intended to intensify the hostilities, and each side used its ambiguous provisions to defend territory it already held.", "The treaty made the conflict worse because only one side interpreted its unclear terms as permission to pursue territorial claims."]], [3, "That the new technique is more accurate than its predecessor is beyond dispute; what remains uncertain is whether the improvement is large enough to justify the considerable expense of adopting it.", "Nobody doubts that the new technique is more precise than the old one, but it is not clear whether the gain is worth the high cost of switching.", ["It is disputed whether the new technique is more accurate than the old one, although everyone agrees that adopting it would be worth the cost.", "The new technique is so much more accurate than the old one that its considerable cost is no longer in doubt.", "Nobody doubts that adopting the new technique is worth the cost, although it is uncertain whether it is more accurate than the old one."]], [3, "Not until the early nineteenth century did historians begin to treat the accounts of ordinary people as legitimate evidence, rather than as anecdotes beneath the notice of serious scholarship.", "It was only in the early nineteenth century that historians started accepting the testimony of ordinary people as proper evidence and not just as trivial stories.", ["Before the early nineteenth century, historians relied heavily on ordinary people's accounts, but later dismissed them as trivial anecdotes.", "In the early nineteenth century, historians stopped treating serious scholarship as more important than the anecdotes of ordinary people.", "Historians have treated the accounts of ordinary people as legitimate evidence since long before the early nineteenth century, when scholarship became more serious."]]];
+for(let i=RE.length-1;i>=0;i--)if(RE[i].id.startsWith("e3-"))RE.splice(i,1);
+RE_EXTRA.forEach((r,i)=>RE.push({id:"ex"+i,lvl:r[0],q:r[1],ans:r[2],wrong:r[3]}));
+const SC_EXTRA=[[2, "The new software was praised for its simplicity; even users with little technical knowledge found it ____ to learn.", "straightforward", ["baffling", "costly", "tedious"]], [2, "Although the film received excellent reviews from critics, it was a commercial ____, earning far less than the studio had predicted.", "failure", ["success", "sensation", "revival"]], [2, "The mayor's speech was deliberately ____: it neither confirmed nor denied the rumors that had circulated for weeks.", "evasive", ["decisive", "candid", "emotional"]], [2, "Because the evidence was largely ____, the jury could not be certain that the defendant had actually been at the scene.", "circumstantial", ["conclusive", "abundant", "irrelevant"]], [2, "Researchers were surprised to find that, far from declining, the number of species in the region had actually ____ over the past decade.", "increased", ["vanished", "dwindled", "collapsed"]], [3, "Scientists once assumed that the deep ocean was a ____ environment, but recent expeditions have revealed an astonishing ____ of life there.", "barren ... diversity", ["crowded ... scarcity", "stable ... shortage", "fertile ... uniformity"]], [3, "The author's prose is notable for its ____; she conveys complex ideas in a few precise sentences, never indulging in the ____ that mars so much academic writing.", "economy ... verbosity", ["obscurity ... clarity", "brevity ... precision", "elegance ... concision"]], [3, "Although the ambassador's remarks were couched in diplomatic language, their ____ was unmistakable: the government would not tolerate any further delay.", "import", ["brevity", "politeness", "origin"]], [3, "Far from being ____ by the setback, the team seemed to be galvanized by it, and worked with renewed determination.", "daunted", ["inspired", "motivated", "relieved"]], [3, "The committee's report was ____ in its criticism of the policy, yet its recommendations were surprisingly ____, suggesting only minor adjustments.", "scathing ... modest", ["restrained ... radical", "enthusiastic ... cautious", "scathing ... drastic"]]];
+SC_EXTRA.forEach((r,i)=>SC.push({id:"sx"+i,lvl:r[0],q:r[1],ans:r[2],wrong:r[3]}));
+
+for(let i=RE.length-1;i>=0;i--)if(RE[i].lvl===1&&RE[i].q.split(" ").length<9)RE.splice(i,1);
+const RE_L1=[[1, "Although the restaurant was small and rather expensive, it was always crowded because the food was so good.", "The food was so good that the restaurant was always full, even though it was small and expensive.", ["The restaurant was always crowded because it was small and cheap, and the food was good.", "The restaurant was expensive and small, so the food was never good and few people came.", "The food was good, but the restaurant was usually empty because it was small and expensive."]], [1, "Since the train was delayed by more than an hour, most of the passengers decided to take a bus instead.", "Most passengers chose to go by bus because the train was more than an hour late.", ["The train was delayed because most of the passengers decided to take a bus instead.", "Most passengers waited for the train, which arrived about an hour late.", "The bus was delayed by more than an hour, so most passengers took the train instead."]], [1, "She did not realize that she had left her keys at the office until she reached her front door.", "Only when she arrived at her front door did she notice that her keys were still at the office.", ["She left her keys at the office after she reached her front door.", "She realized at the office that she had left her keys at her front door.", "She knew she had left her keys at the office but went home anyway to look for them."]], [1, "If you want to get a refund, you must bring the receipt back to the shop within two weeks.", "A refund is possible only if you return to the shop with the receipt in less than fourteen days.", ["You can get a refund after two weeks if you bring the receipt to the shop.", "The shop will give you a refund even if you have lost the receipt, but only within two weeks.", "You must bring the receipt to the shop two weeks before you ask for a refund."]], [1, "Most of the students found the exam much easier than they had expected, although a few complained that it was too long.", "The exam was easier than most students had thought it would be, but a few felt that it took too long.", ["Most students thought the exam was harder than expected, though a few said it was too short.", "A few students found the exam easy, while most of them complained that it was too long.", "Most students had expected an easy exam, but a few found it much harder and longer than they thought."]], [1, "The doctor advised him to stop eating fried food and to exercise regularly if he wanted to lose weight.", "To lose weight, the doctor told him to give up fried food and to do regular exercise.", ["The doctor told him that he would lose weight if he ate fried food and exercised regularly.", "The doctor advised him to lose weight so that he could eat fried food and exercise.", "He wanted to lose weight, so the doctor told him to eat fried food only after exercising."]]];
+RE_L1.forEach((r,i)=>RE.push({id:"ey"+i,lvl:r[0],q:r[1],ans:r[2],wrong:r[3]}));
+
+for(let i=RE.length-1;i>=0;i--)if(RE[i].lvl===2&&RE[i].q.split(" ").length<11)RE.splice(i,1);
+const RE_L2=[[2, "The new regulations, which were intended to protect small farmers, have in fact made it harder for them to compete with large agricultural companies.", "Although the new rules were meant to help small farmers, they have actually made competing with big agricultural firms more difficult.", ["The new rules have helped small farmers compete with large agricultural companies, as the regulations were intended to do.", "Large agricultural companies have found it harder to compete because of regulations designed to protect small farmers.", "Small farmers asked for new regulations because they found it hard to compete with large agricultural companies."]], [2, "Despite having trained for months, she failed to qualify for the final, mainly because she injured her ankle a few days before the race.", "She had prepared for months, but an ankle injury a few days before the race was the main reason she did not reach the final.", ["She injured her ankle during months of training, so she was unable to take part in the race a few days later.", "She qualified for the final in spite of an ankle injury that she had suffered a few days before the race.", "She did not train for months, and that, rather than her ankle injury, is why she failed to qualify."]], [2, "Once the first results of the survey had been published, the government came under increasing pressure to reconsider its plans for the new airport.", "After the survey's first results appeared, the government was increasingly urged to rethink its airport plans.", ["The government had already reconsidered its plans for the airport before the first results of the survey were published.", "The publication of the survey results was delayed because of the pressure the government put on those who had prepared it.", "The survey's first results strengthened the government's determination to carry on with its plans for the airport."]], [2, "It was not until she had read the contract carefully that she noticed that the company was not obliged to pay her anything for overtime.", "Only after a careful reading of the contract did she see that the company did not have to pay her for overtime.", ["She read the contract carefully because she had noticed that the company was not paying her for overtime.", "She noticed that the company had to pay her for overtime only after reading the contract carefully.", "Although she had read the contract carefully, she did not realize that the company would not pay overtime."]]];
+RE_L2.forEach((r,i)=>RE.push({id:"ez"+i,lvl:r[0],q:r[1],ans:r[2],wrong:r[3]}));
+
+const SC_HARD=[[4, "The senator's speech, though ostensibly a defense of the bill, was in fact a ____ attack on its authors, delivered with studied politeness.", "veiled", ["candid", "impartial", "perfunctory"]], [4, "Far from resolving the dispute, the arbitrator's ruling merely ____ it, since each party claimed that the verdict vindicated its position.", "perpetuated", ["terminated", "clarified", "mitigated"]], [4, "The novelist is admired for her ____ prose, in which not a single word seems superfluous.", "austere", ["ornate", "effusive", "rambling"]], [4, "Critics have dismissed the theory as ____, arguing that it explains everything and therefore predicts nothing.", "unfalsifiable", ["plausible", "provisional", "rigorous"]], [4, "The museum's director was known for her ____; she remained unmoved by pleas, flattery, and threats alike.", "obduracy", ["affability", "diffidence", "largesse"]], [4, "Although the findings were initially greeted with ____, subsequent replication by independent teams lent them considerable ____.", "skepticism ... credibility", ["enthusiasm ... credibility", "skepticism ... doubt", "indifference ... notoriety"]], [4, "The committee's recommendations were deliberately ____, couched in language so general that any course of action could be said to conform to them.", "nebulous", ["incisive", "specific", "emphatic"]], [4, "Having squandered his inheritance in a single decade, he spent his final years in ____ circumstances, dependent on the charity of former friends.", "straitened", ["opulent", "sheltered", "auspicious"]], [5, "The treatise is at once erudite and ____: its learning is beyond question, but its prose is so convoluted that few readers persevere to the end.", "impenetrable", ["luminous", "concise", "accessible"]], [5, "The diplomat's remarks were so ____ that both delegations could claim, with equal justification, that he had endorsed their position.", "equivocal", ["categorical", "truculent", "fervent"]], [5, "Although the policy was widely praised as enlightened, its ____ effects, felt only years later, proved far more damaging than its architects had foreseen.", "pernicious", ["salutary", "ephemeral", "ostensible"]], [5, "The critic's praise was ____: it appeared generous, but each compliment carried a faint note of condescension.", "backhanded", ["unstinting", "fulsome", "unqualified"]], [5, "The author's ____ style, rich with allusion and ornament, sits uneasily with the ____ subject matter of her book, a sober analysis of tax law.", "baroque ... prosaic", ["spare ... ornate", "lucid ... abstruse", "florid ... flamboyant"]], [5, "The minister's reassurances proved ____: within a week, the very measures she had ruled out were announced.", "hollow", ["prescient", "candid", "judicious"]], [5, "In a field where flamboyance is rewarded, her ____ demeanor, quiet, exact and unhurried, was itself a kind of distinction.", "understated", ["histrionic", "bombastic", "ebullient"]], [5, "The reforms were intended to ____ the abuses of the old regime, yet within a decade the new officials had adopted many of the same practices.", "eradicate", ["perpetuate", "condone", "rationalize"]]];
+SC_HARD.forEach((r,i)=>SC.push({id:"sh"+i,lvl:r[0],q:r[1],ans:r[2],wrong:r[3]}));
+const RE_HARD=[[4, "Although the board had been assured by its consultants that the merger would yield substantial savings, it postponed the decision until an independent audit could confirm that those projections were not unduly optimistic.", "The board did not decide on the merger immediately, since it wanted an independent audit to verify that its consultants' forecast of large savings was realistic.", ["The board approved the merger despite an independent audit that showed the consultants' projections of large savings to be unduly optimistic.", "Because an independent audit had confirmed the consultants' projections, the board postponed the merger until substantial savings could be guaranteed.", "The consultants postponed the merger until the board could obtain an independent audit showing that its projections of savings were realistic."]], [4, "Few of the villagers, who had long regarded the dam as a threat to their way of life, were persuaded by the engineers' repeated assurances that the project posed no risk to the river.", "The engineers insisted that the dam would not endanger the river, but most villagers, who feared for their traditional way of life, remained unconvinced.", ["Most villagers accepted the engineers' assurances that the dam would not endanger the river, even though it threatened their way of life.", "The engineers were persuaded by the villagers that the dam would endanger both the river and their traditional way of life.", "A few villagers believed the engineers' assurances, although the dam was widely considered to threaten the river."]], [4, "It was only after the archive had been catalogued, a task that took nearly a decade, that scholars realized how much of the correspondence directly contradicted the official version of events.", "Not until the decade-long cataloguing of the archive was complete did scholars see how many letters disagreed with the official account.", ["Scholars discovered that the official version of events was contradicted by the archive, which took a decade to catalogue, soon after it was opened.", "The cataloguing of the archive, which took nearly ten years, was undertaken because scholars suspected that the correspondence contradicted the official version of events.", "Scholars who catalogued the archive over a decade confirmed that the correspondence agreed with the official version of events."]], [4, "Whatever its shortcomings, the survey remains the only source of data on the subject, and for that reason alone researchers are reluctant to dismiss its conclusions altogether.", "Despite its flaws, the survey is the sole source of information on the topic, so researchers hesitate to reject its findings entirely.", ["Researchers reject the survey's conclusions because of its shortcomings, although it is the only source of data on the subject.", "Because it has no shortcomings, the survey is the only source of data on which researchers are willing to rely.", "The survey is considered a flawed source by researchers, who have collected more reliable data on the subject elsewhere."]], [4, "The tenant would not have been evicted had the landlord not discovered, quite by chance, that she had been subletting the apartment without permission for more than a year.", "The landlord happened to find out that the tenant had secretly sublet the flat for over a year, and this led to her eviction.", ["The tenant was evicted although the landlord never learned that she had been subletting the apartment without permission.", "The landlord evicted the tenant after deliberately investigating whether she had been subletting the apartment for more than a year.", "The tenant avoided eviction because the landlord found out by chance that she had been subletting the apartment with permission."]], [4, "Rather than concede that the policy had failed, the minister blamed the opposition for having obstructed its implementation, a claim that few commentators found convincing.", "The minister refused to admit that the policy had failed and held the opposition responsible for blocking it, an argument most commentators doubted.", ["The minister admitted that the policy had failed, but commentators agreed with her that the opposition had obstructed it.", "Few commentators blamed the minister for the policy's failure, since they were convinced that the opposition had obstructed its implementation.", "The opposition conceded that the policy had failed after the minister argued that its implementation had been obstructed."]], [5, "Notwithstanding the considerable body of evidence that has accumulated over the past two decades, the question of whether moderate drinking is beneficial or harmful remains, if anything, less settled than it was when researchers first took it up.", "Despite the large amount of research carried out in the last twenty years, there is, if anything, even less agreement than before on whether moderate drinking helps or harms health.", ["The research carried out in the last twenty years has settled the question of whether moderate drinking is beneficial, although it has not shown whether it is harmful.", "Because researchers took up the question of moderate drinking only two decades ago, the evidence on whether it helps or harms health is less settled than it will be.", "Despite two decades of research, it is now generally agreed that moderate drinking neither helps nor harms health, which was not clear when researchers began."]], [5, "Seldom has a single invention so thoroughly transformed a society's habits, yet its inventor, who died in obscurity and debt, received little recognition during his lifetime and was commemorated only decades afterwards.", "Although his invention changed the way a society lived more than almost any other, the inventor was largely unrecognized while alive, dying poor, and was honored only many years after his death.", ["Few inventions have altered a society's habits as much as his did, and the inventor, who died in obscurity and debt, was widely honored shortly afterwards.", "The inventor died in obscurity and debt because his invention, which transformed society's habits, was commemorated only decades after he had received recognition.", "Almost no invention has changed a society's habits as little as this one, whose inventor died poor and unrecognized."]], [5, "No sooner had the government announced that the tax would be abolished than economists began to warn that, unless spending were reduced correspondingly, the resulting deficit would be difficult to finance.", "Economists began warning almost immediately after the abolition of the tax was announced that, without matching cuts in spending, the deficit would be hard to fund.", ["The government announced the abolition of the tax after economists warned that, unless spending were reduced, the resulting deficit would be difficult to finance.", "Economists warned that the deficit would be difficult to finance only because the government had not yet announced that spending would be reduced correspondingly.", "As soon as spending had been reduced, economists warned the government that abolishing the tax would produce a deficit that would be difficult to finance."]], [5, "The report's authors, while conceding that the data were incomplete, nonetheless maintained that the trend they identified was too consistent across regions to be dismissed as a statistical artifact.", "Although the report's authors admitted that the data were not complete, they argued that the pattern appeared in too many regions to be explained away as a statistical error.", ["The report's authors conceded that the trend was a statistical artifact, but maintained that the data, though incomplete, were consistent across regions.", "Because the data were incomplete, the authors of the report dismissed the trend as too inconsistent across regions to be reliable.", "The authors argued that the trend was consistent across regions only because the incomplete data had been treated as a statistical artifact."]], [5, "Her insistence that the committee's findings be published in full, whatever embarrassment they might cause the department, earned her the respect of colleagues who had previously regarded her as an ambitious careerist.", "By insisting that the committee's findings be released completely, even if the department was embarrassed, she won over colleagues who used to see her as merely ambitious.", ["Colleagues who respected her ambition insisted that the committee's findings be published in full, regardless of the embarrassment to the department.", "She earned the respect of colleagues by insisting that only the findings that would not embarrass the department be published.", "Her colleagues, who had always respected her, were embarrassed when she insisted on publishing the committee's findings in full."]], [5, "Were it not for the fact that the lender had, in the meantime, quietly sold the debt to a third party, the negotiations might well have produced a settlement that both sides could have accepted.", "The negotiations failed to produce an acceptable settlement, probably because the lender had secretly sold the debt to someone else while they were under way.", ["Negotiations produced a settlement acceptable to both sides, in spite of the lender's having quietly sold the debt to a third party.", "The lender sold the debt to a third party only after the negotiations had produced a settlement that both sides could accept.", "Both sides would accept a settlement if the lender were to sell the debt to a third party in the near future."]]];
+RE_HARD.forEach((r,i)=>RE.push({id:"eh"+i,lvl:r[0],q:r[1],ans:r[2],wrong:r[3]}));
+
+/* أقسام تجريبية (بايلوت): قواعد في سياق + تكوين كلمات (كتابة الكلمة بلوحة المفاتيح) */
+const WF=[["Many ____ in the study reported only mild side effects.", "PARTICIPATE", ["participants"], 0], ["The committee praised the ____ of the research team's methods.", "ORIGINAL", ["originality"], 0], ["Although the sample was small, scientists found the evidence to be highly ____.", "RELY", ["reliable"], 0], ["The museum's collection was ____ donated by a private collector in 1920.", "GENEROUS", ["generously"], 0], ["Most historians agree that the treaty was a serious ____ of national sovereignty.", "VIOLATE", ["violation"], 0], ["The new regulation makes it ____ for companies to hide their losses.", "POSSIBLE", ["impossible"], 0], ["The bridge was closed to traffic because it was considered structurally ____.", "SOUND", ["unsound"], 0], ["Several species have become ____ because of illegal hunting.", "DANGER", ["endangered"], 0], ["Her ____ to the project was recognized with a national award.", "CONTRIBUTE", ["contribution"], 0], ["The author's earlier novels were far more ____ than her latest book.", "SUCCESS", ["successful"], 0], ["The results of the experiment were ____ because the equipment had not been calibrated.", "ACCURATE", ["inaccurate"], 0], ["Economists have long debated whether ____ can be measured objectively.", "HAPPY", ["happiness"], 0], ["Visitors are strongly ____ from feeding the animals.", "COURAGE", ["discouraged"], 0], ["The company was fined for ____ dumping chemicals into the river.", "LEGAL", ["illegally"], 0], ["____ is often considered the most important quality of a good leader.", "HONEST", ["Honesty"], 1], ["The ____ of the ancient city remain a mystery to archaeologists.", "ORIGIN", ["origins"], 0], ["Rapid urban growth has put ____ pressure on the water supply.", "INCREASE", ["increasing", "increased"], 0], ["Children raised in ____ households tend to perform better at school.", "SUPPORT", ["supportive"], 0], ["The government's decision to cut funding was widely ____ by teachers.", "CRITIC", ["criticized", "criticised"], 0], ["The ____ of the new drug depends on the dose that patients receive.", "EFFECT", ["effectiveness", "effect", "effects"], 0]].map((r,i)=>({id:"w"+i,lvl:2,q:r[0],base:r[1],acc:r[2],cap:r[3]}));
+const GR=[["The new species ____ by a team of marine biologists in 2019.", "was discovered", ["discovered", "has been discovering", "was discovering"]], ["Visitors ____ to bring identification when entering the building.", "are required", ["require", "is required", "are requiring"]], ["The treaty, ____ in 1648, ended thirty years of war in Europe.", "signed", ["that signed", "was signed", "signing it"]], ["The more the company expanded, ____ difficult it became to manage.", "the more", ["more", "the most", "most"]], ["Researchers have been studying the effects of sleep loss ____ the 1990s.", "since", ["for", "from", "while"]], ["Had the regulators acted sooner, the crisis ____ avoided.", "could have been", ["could be", "could has been", "can have been"]], ["The city offers a wide range of ____ for visitors who enjoy history.", "places of interest", ["interested places", "places interesting", "interesting places of"]], ["The law requires that every employee ____ trained in basic first aid.", "be", ["is", "being", "will"]], ["Few people realize how much energy ____ to produce a single plastic bottle.", "it takes", ["does it take", "takes it", "is taken"]], ["The documents, none of ____ had been translated, were stored in the basement.", "which", ["them", "what", "that"]], ["Scientists are working to develop crops that are ____ drought.", "resistant to", ["resist to", "resisting at", "resisted by"]], ["By the time the rescue team arrived, the hikers ____ for nearly two days.", "had been missing", ["were missing", "have been missing", "are missing"]], ["The museum, ____ opened in 1895, attracts more than a million visitors a year.", "which", ["that", "what", "it"]], ["Neither the manager nor the employees ____ informed of the decision.", "were", ["was", "has been", "is"]], ["The samples ____ stored at low temperatures to prevent decay.", "must be", ["must", "have to", "are must"]], ["Compared with other cities in the region, rents here are ____.", "significantly lower", ["more lowest", "the lowest than", "low as much"]], ["Not only ____ the exam, but she also received the highest score in the class.", "did she pass", ["she passed", "she did pass", "passed she"]], ["The project would not have succeeded ____ the support of local volunteers.", "without", ["unless", "except", "besides"]]].map((r,i)=>({id:"g"+i,lvl:2,q:r[0],ans:r[1],wrong:r[2]}));
+function wfOK(q,typed){const t=String(typed).trim();if(!/^[A-Za-z]+$/.test(t))return false;if(t.toLowerCase()===q.base.toLowerCase())return false;return q.cap?q.acc.includes(t):q.acc.includes(t.toLowerCase())}
+
+/* ---------- الاستيعاب: فقرات حسب المستوى ---------- */
+const PASS = {"1": [{"t": "Night markets have been part of life in Asian cities for centuries. Traders would gather after sunset, when the heat of the day had passed, to sell food, clothes and household goods by lamplight. In recent years, the idea has spread far beyond Asia. Cities in Europe, North America and Australia now host their own night markets, usually on weekends in car parks or closed streets.\n\nOrganizers say the markets succeed because they offer something that shopping malls cannot: a lively atmosphere. Visitors do not come only to buy. They come to walk around, try unfamiliar dishes and meet friends. Many stalls are run by small family businesses that could never afford a shop in the city center. For them, a weekend market is a way to test a new product at low cost.\n\nNot everyone welcomes the change, however. Residents who live near the markets complain about noise and rubbish left on the streets after closing time. Some city councils have responded by limiting opening hours and requiring stall owners to pay for cleaning. Most organizers accept these rules, because they know that the markets can only survive if the neighbours are on their side.", "qs": [["What is the passage mainly about?", "The spread of night markets and the debate around them", ["The history of shopping malls in Asia", "How to start a small family business", "Why cities ban weekend events"]], ["According to the passage, why are night markets popular?", "They offer a lively atmosphere.", ["They sell cheaper goods than malls.", "They are open all week.", "They are found only in Asia."]], ["Why are weekend markets useful for small businesses?", "They allow owners to try new products cheaply.", ["They bring free advertising on television.", "They are exempt from all rules.", "They make a shop unnecessary forever."]], ["The word \"welcomes\" in the third paragraph is closest in meaning to...", "accepts gladly", ["visits often", "remembers", "organizes"]], ["What can be inferred about most organizers?", "They want to keep good relations with local residents.", ["They plan to close the markets.", "They ignore complaints.", "They refuse to pay for cleaning."]]]}, {"t": "Almost everyone has had the embarrassing experience of meeting someone and forgetting their name within seconds. Psychologists say this is not a sign of a poor memory. The problem usually begins at the moment of introduction. When we meet a new person, our attention is divided: we are thinking about how we look, what we will say next, and whether the other person likes us. The name arrives while our mind is busy elsewhere, so it is never properly stored.\n\nAnother reason is that names carry little meaning. A face can be described, and a job can be connected to a story, but a name such as \"Daniel\" is just a sound. The brain remembers best what it can link to something it already knows.\n\nExperts suggest several simple habits. The first is to repeat the name immediately: \"Nice to meet you, Daniel.\" The second is to link it to something memorable, such as a famous person with the same name. A third idea is to use the name once or twice during the conversation. These techniques take only a few seconds, but they force the brain to pay attention, which is exactly what it failed to do the first time.", "qs": [["Which statement best expresses the main idea of the passage?", "Forgetting names is common and can be reduced with simple habits.", ["People with poor memory should avoid meeting new people.", "Names are easier to remember than faces.", "Psychologists disagree about how memory works."]], ["According to the passage, what usually causes people to forget names?", "Their attention is on other things during the introduction.", ["They dislike the names they hear.", "Names are too long to store.", "Faces distract the brain permanently."]], ["Why are names hard to remember?", "They carry little meaning.", ["They are always unusual.", "They often sound alike.", "They change over time."]], ["The word \"link\" in the second paragraph is closest in meaning to...", "connect", ["replace", "avoid", "measure"]], ["What does the author suggest about the techniques?", "They work because they make the brain pay attention.", ["They take a long time to learn.", "They are useful only for famous names.", "They should be practiced for an hour before each meeting."]]]}], "2": [{"t": "For much of the twentieth century, a library was judged by the size of its collection. Success meant shelves of books, and silence was the rule. Today the picture has changed. Many public libraries have removed rows of rarely borrowed volumes to make space for workshops, cafés and rooms where people can use computers and recording equipment. Some even lend tools, musical instruments and sewing machines.\n\nSupporters argue that the transformation was necessary. Book loans in many cities have fallen steadily, and libraries that depended on them risked closure. By offering services that people actually want, libraries have attracted new visitors, including young adults who had not entered one since school. In several towns, the number of visitors has risen by more than a third, and the library has become a meeting place for people who might otherwise have little contact with their neighbours.\n\nCritics, however, fear that something valuable is being lost. They point out that quiet reading space is increasingly hard to find, and that students who need to concentrate are often disturbed by activities that were once unthinkable in a library. One librarian admitted that she sometimes feels like the manager of a community center rather than a guardian of books.\n\nPerhaps the question is not whether libraries should change, but how to balance the old and the new. The most successful examples appear to be those that keep a dedicated quiet floor while using the remaining space generously.", "qs": [["Which statement best expresses the main idea of the passage?", "Libraries are changing their purpose, which brings both benefits and concerns.", ["Libraries should return to the traditional model.", "Book loans have disappeared completely.", "Public libraries are closing in most cities."]], ["According to the passage, why did libraries begin to change?", "Fewer people were borrowing books.", ["Governments banned silent rooms.", "Librarians wanted higher salaries.", "Students demanded musical instruments."]], ["The word \"transformation\" in the second paragraph refers to...", "the change in the services libraries offer", ["the closure of libraries", "the rise in book prices", "the appearance of a new type of book"]], ["What is the librarian's comment meant to show?", "Some staff feel that their role has moved away from books.", ["Libraries earn more from cafés than from books.", "Community centers are better than libraries.", "She plans to leave her job."]], ["What does the author imply in the last paragraph?", "A compromise between old and new uses may work best.", ["Quiet floors are unnecessary.", "Libraries should avoid offering new services.", "Only large libraries can survive."]]]}, {"t": "Millions of people download applications every day without paying a cent, yet the companies behind them are often worth billions. How is this possible? The answer lies in several business models that turn attention, rather than money, into revenue.\n\nThe most familiar approach is advertising. A free game or news app displays advertisements, and the developer is paid each time an advertisement is seen or clicked. Because advertisers will pay more to reach people with specific interests, many apps collect information about users' habits. This data is valuable, which is why some critics describe free apps as products in which the user, rather than the software, is being sold.\n\nA second model is known as \"freemium\". The basic version of the app costs nothing, but extra features, such as removing advertisements or unlocking advanced tools, require payment. Interestingly, only a small fraction of users ever pay; in many cases fewer than five percent. Nevertheless, because the free version attracts so many people, this small group can generate enough income to support the entire business.\n\nA third strategy is to use a free app to promote a paid service. A bank, for example, may offer a free application so that customers can manage their accounts, hoping to keep them loyal.\n\nWhatever the model, the principle is the same: the price a user pays is not always printed on the screen. Understanding this does not mean that free apps should be avoided, but it does suggest that users should ask what they are giving in return.", "qs": [["Which of the following is the best title for the passage?", "How Free Apps Make Money", ["The End of Paid Software", "Advertising: A Short History", "Why Banks Offer Applications"]], ["According to the passage, why do many apps collect data about their users?", "Advertisers pay more to reach specific audiences.", ["Governments require it.", "It makes the apps run faster.", "It reduces the number of advertisements."]], ["What is true about the \"freemium\" model?", "Only a few users pay, but they can support the business.", ["All users must pay eventually.", "It never includes advertisements.", "It is used only by banks."]], ["The phrase \"in return\" in the last paragraph is closest in meaning to...", "in exchange", ["at a later date", "by mistake", "without permission"]], ["What is the author's attitude toward free apps?", "Informative and balanced", ["Angry and accusing", "Humorous and mocking", "Enthusiastic and promotional"]]]}, {"t": "City planners once regarded trees as decoration, pleasant but not essential. That view has changed, as research has revealed how much work a single tree can do. On a hot day, the shade of a tree can lower the temperature of the pavement beneath it by several degrees, and the water that leaves its leaves cools the surrounding air. In neighbourhoods with many trees, residents use less electricity for air conditioning, which saves money and reduces pollution.\n\nTrees also help cities cope with heavy rain. Their roots absorb water that would otherwise pour into drains and cause floods, and their leaves catch some of the rain before it reaches the ground. Several cities that suffered serious floods have since launched large planting programs as a cheaper alternative to building new drainage tunnels.\n\nThere are, however, practical difficulties. Young trees need regular watering for several years, and many die when the budget for maintenance runs out. Roots can crack pavements and damage underground pipes, which makes some residents reluctant to accept a tree outside their house. Planners have learned to choose species carefully and to leave enough soil around each trunk.\n\nPerhaps the most surprising finding concerns people rather than buildings. Studies in several countries suggest that residents of green streets report lower stress and feel safer, even when crime rates are unchanged. Whether the trees themselves are responsible, or whether they simply encourage people to spend more time outdoors, remains unclear.", "qs": [["What is the main idea of the passage?", "Urban trees offer practical benefits but also pose challenges.", ["Trees are decorative and nothing more.", "Cities should stop building drainage tunnels.", "Roots are the biggest problem for city planning."]], ["How do trees help reduce electricity use?", "By shading the ground and cooling the air", ["By producing electricity", "By blocking sunlight from windows only", "By absorbing pollution from air conditioners"]], ["Why have some cities planted trees after floods?", "It is cheaper than building drainage tunnels.", ["Trees are more attractive than tunnels.", "Residents requested it.", "Floods killed the existing trees."]], ["The word \"reluctant\" in the third paragraph is closest in meaning to...", "unwilling", ["eager", "unable", "ready"]], ["What is unclear according to the last paragraph?", "Why residents of green streets feel less stressed", ["Whether crime rates have changed", "How many trees cities should plant", "Which species reduce stress"]]]}], "3": [{"t": "Modern societies have devoted extraordinary ingenuity to the elimination of effort. Appliances wash our clothes, algorithms select our entertainment, and a few taps on a screen can summon a meal or a taxi. It would seem that such conveniences must enhance well-being; yet a growing body of commentary suggests that the relationship is more ambiguous than it appears.\n\nThe philosopher's argument runs as follows. Human beings derive satisfaction not merely from outcomes but from the process of achieving them. A meal cooked after hours of preparation, or a skill acquired after years of practice, is valued precisely because it demanded something of us. When technology removes the difficulty, it may inadvertently remove the reward. The result, critics contend, is a life of frictionless but strangely hollow comfort.\n\nDefenders of convenience reply that this reasoning romanticizes drudgery. For most of history, they note, the labor that technology now performs was neither fulfilling nor chosen; it was imposed by necessity, and it consumed time that could be devoted to more meaningful pursuits. To lament the loss of such effort, they argue, is a privilege available only to those who no longer have to endure it.\n\nEmpirical evidence offers little help in settling the matter. Studies of happiness are notoriously sensitive to how questions are phrased, and a sensation of satisfaction reported in a laboratory may bear little relation to the feeling of living a worthwhile life. What can perhaps be said is that convenience is neither a blessing nor a curse in itself. Its value depends on whether the time it saves is redirected toward activities that people find genuinely demanding and worthwhile, or is simply absorbed by further consumption.", "qs": [["Which best describes the structure of the passage?", "A claim, two opposing views, and a qualified conclusion", ["A personal story followed by a scientific proof", "A historical survey ending with a prediction", "A list of products with their drawbacks"]], ["According to critics, why might convenience reduce well-being?", "It removes the effort that makes achievements rewarding.", ["It makes appliances too expensive.", "It encourages people to work longer hours.", "It prevents people from using technology."]], ["The phrase \"romanticizes drudgery\" suggests that defenders believe the critics...", "view tedious labor as more pleasant than it really was", ["enjoy doing housework", "are poorly informed about technology", "dislike all forms of entertainment"]], ["The word \"inadvertently\" in the second paragraph is closest in meaning to...", "unintentionally", ["gradually", "deliberately", "eventually"]], ["What does the author conclude about convenience?", "Its value depends on how the saved time is used.", ["It is harmful in every case.", "It is beneficial only for the wealthy.", "Its effects have been proven by research."]]]}, {"t": "Historians of the future may find the early twenty-first century curiously difficult to study. This is not because evidence is scarce; on the contrary, never before have so many people recorded so much of their daily lives. The difficulty lies in the fragility of the medium. Paper documents have survived for centuries in damp cellars, but a digital file can become unreadable within a few decades if the software or equipment needed to open it disappears.\n\nArchivists refer to this phenomenon as \"digital obsolescence\", and they regard it as one of the most pressing problems in their profession. Simply copying files to new storage is only a partial remedy, since formats themselves become outdated. An alternative is to preserve not only the files but also the programs that run them, an approach known as emulation. Yet emulation raises thorny legal questions, because the software is usually protected by copyright, and its owners may no longer exist, or may be unwilling to grant permission.\n\nFurther complications arise from sheer volume. No institution can possibly keep everything, and decisions about what to retain inevitably reflect the assumptions of those making them. A previous generation of archivists, for instance, discarded large numbers of ordinary letters and receipts, deeming them trivial, only for later scholars to discover that such material illuminated everyday life in ways that official records could not.\n\nThe lesson, some argue, is humility. Since we cannot know which of today's trivial details will matter to future researchers, the safest policy may be to err on the side of preservation, even at considerable cost. Others counter that unlimited retention is neither affordable nor desirable, and that selection, however imperfect, is unavoidable.", "qs": [["Which of the following is the best title for the passage?", "The Fragile Future of Digital Memory", ["Why Paper Will Never Disappear", "Copyright Law in the Age of Software", "How Historians Study the Past"]], ["Why is copying files to new storage only a \"partial remedy\"?", "The file formats may themselves become outdated.", ["New storage is always more expensive.", "Copies are always of lower quality.", "Archivists do not know how to copy files."]], ["What difficulty does emulation involve?", "Legal issues related to software ownership", ["The loss of paper documents", "A lack of interest from historians", "The size of modern computers"]], ["The example of the letters and receipts is used to show that...", "material judged unimportant can later prove valuable", ["archivists were careless with official records", "paper is better than digital files", "ordinary people rarely write letters"]], ["The word \"thorny\" in the second paragraph is closest in meaning to...", "difficult", ["sharp", "recent", "obvious"]]]}, {"t": "Few scientific ideas have traveled as far from their origins as the notion of \"survival of the fittest\". Coined by a philosopher, not by Darwin himself, the phrase has been invoked to justify everything from ruthless competition in business to the dismantling of welfare systems. Biologists, meanwhile, have grown uneasy about it, and not merely because it is so often misused.\n\nThe difficulty is that \"fittest\" is easily misunderstood. In everyday speech the word suggests strength, speed or aggression. In evolutionary theory, however, it refers only to reproductive success: the organism that leaves the most descendants is, by definition, the fittest. A modest creature that shelters in a burrow and raises many offspring may therefore be fitter than a powerful predator that leaves few. The phrase, taken literally, risks becoming circular, since the survivors are identified as the fittest and the fittest as the survivors.\n\nMore importantly, field studies have repeatedly shown that cooperation can be as advantageous as competition. Species that share food, warn one another of danger, or care collectively for the young often outlast their more solitary relatives. Such behavior does not contradict natural selection; rather, it demonstrates that the traits selection favors depend on the environment, and that in many environments mutual assistance pays.\n\nNone of this means that competition is unimportant in nature. Rather, it suggests that popular slogans compress a complex process into a single image, and that the image conveys a misleading impression. As one researcher remarked, the most accurate summary of evolution may be less memorable but more modest: those that fit their circumstances well enough tend to persist.", "qs": [["What is the author's main purpose?", "To show that a popular phrase misrepresents evolutionary theory", ["To prove that competition does not exist in nature", "To criticize Darwin's scientific methods", "To argue that welfare systems should be dismantled"]], ["According to the passage, what does \"fittest\" mean in evolutionary theory?", "Having the greatest reproductive success", ["Being the strongest or fastest", "Being the most aggressive", "Being the most cooperative"]], ["Why does the author say that the phrase risks becoming \"circular\"?", "Survivors are called fittest, and the fittest are defined as survivors.", ["It has been repeated too often.", "It was invented by a philosopher.", "It refers to animals that live in burrows."]], ["What do the field studies mentioned in the third paragraph show?", "Cooperation can help species survive as well as competition can.", ["Solitary species always outlast social ones.", "Natural selection is not a valid theory.", "Predators raise more offspring than other animals."]], ["Which of the following best describes the tone of the last paragraph?", "Measured and cautious", ["Sarcastic and dismissive", "Enthusiastic and urgent", "Nostalgic and sentimental"]]]}], "4": [{"t": "In democratic societies, the status of expertise is peculiarly fraught. On the one hand, modern life depends on specialized knowledge that no individual can master: we trust engineers with bridges, physicians with our bodies, and economists, with somewhat less justification, with our prosperity. On the other hand, the democratic ideal holds that citizens are entitled to judge for themselves matters that affect them, and that no class of persons should hold authority merely by virtue of its credentials.\n\nThe tension is usually described as a conflict between knowledge and consent, but this formulation conceals as much as it reveals. Experts, after all, are rarely asked to decide what a society should want; they are asked what is possible, what is likely, and what it would cost. The difficulty arises because these questions are seldom separable from questions of value. A study of the risks of a new chemical, for instance, must decide which risks to count and what level of uncertainty to regard as acceptable, and these decisions cannot be made on scientific grounds alone.\n\nCritics of expertise often infer from this that scientific claims are merely political claims in disguise. The inference is mistaken. That a judgment involves values does not render it arbitrary, any more than the fact that a judge exercises discretion makes the law a matter of whim. What follows, rather, is that experts owe the public something more than conclusions: they owe an account of the assumptions on which those conclusions rest. Where such an account is offered, laypeople need not understand the mathematics to assess whether the assumptions are reasonable; where it is withheld, suspicion, however unfair, becomes difficult to dispel.\n\nIt is no accident, then, that the institutions which retain public confidence are frequently those that expose their reasoning to scrutiny, even at the cost of revealing their disagreements.", "qs": [["What is the main point of the passage?", "Public trust in experts depends on their making their assumptions open to scrutiny.", ["Experts should not be consulted on questions involving values.", "Democratic societies cannot make use of specialized knowledge.", "Scientific claims are political claims in disguise."]], ["According to the second paragraph, why is it hard to separate expert advice from questions of value?", "Deciding which risks to count involves choices that science alone cannot settle.", ["Experts are rarely asked what is possible.", "Citizens refuse to accept the cost of expert advice.", "Scientific studies usually ignore uncertainty."]], ["The author's attitude toward the claim that scientific claims are merely political claims in disguise is one of...", "reasoned disagreement", ["reluctant agreement", "complete indifference", "enthusiastic support"]], ["The comparison to a judge's discretion is used to show that...", "a judgment that involves values need not be arbitrary", ["the law is often a matter of whim", "judges should consult scientific experts", "experts are more reliable than judges"]], ["The word \"fraught\" in the first sentence is closest in meaning to...", "burdened with difficulty", ["filled with admiration", "free from conflict", "gradually weakening"]]]}], "5": [{"t": "The old Italian quip that every translator is a traitor, traduttore, traditore, is usually taken to mean that translation inevitably betrays the original. Yet the epigram is itself a nice illustration of the difficulty it describes: its force lies in the near-identity of the two Italian words, a resemblance that evaporates the moment the sentence is rendered into any other language. What survives translation is the claim; what perishes is the wit.\n\nSuch losses are often invoked to support the view that certain texts, poetry above all, are untranslatable, since their meaning cannot be detached from the particular sounds and rhythms in which it is embodied. The view has a certain plausibility, but it proves too much. If meaning were wholly inseparable from form, then even a paraphrase within a single language would be impossible, and no reader could ever claim to have understood a poem in terms other than its own.\n\nA more defensible position is that translation never reproduces an original but offers a reading of it, and that, like any reading, it necessarily emphasizes some features at the expense of others. A translator who preserves the rhyme of a stanza may be obliged to alter its imagery; one who is faithful to the imagery may have to abandon the rhyme. There is no neutral solution, only a choice among losses. This explains why great works are retranslated by each generation: not because earlier versions were incompetent, but because each embodies decisions that later readers, with different expectations, are apt to find questionable.\n\nIt would therefore be a mistake to regard the multiplicity of translations as an embarrassment. It is, on the contrary, perhaps the best evidence that the original possesses a richness that no single version can exhaust.", "qs": [["Which of the following best expresses the main idea of the passage?", "Translation offers an interpretation of a text, so the existence of several versions of a work is a sign of its richness.", ["Poetry cannot be translated into another language.", "Early translators were generally incompetent.", "A paraphrase is more faithful to a poem than a translation."]], ["Why does the author mention the Italian epigram in the first paragraph?", "As an example of a loss that occurs when a text is translated", ["To prove that Italian is difficult to translate", "To show that translators are untrustworthy", "To demonstrate that wit survives translation"]], ["What is the author's objection to the view that poetry is untranslatable?", "If taken to its conclusion, it would make even paraphrase within one language impossible.", ["It ignores the wit of the epigram.", "It is held only by poets.", "It assumes that meaning has no connection to sound."]], ["The phrase \"a choice among losses\" in the third paragraph implies that...", "every translation sacrifices some features of the original", ["translators should avoid making choices", "some translators lose their readers", "rhyme is more important than imagery"]], ["The word \"apt\" in the third paragraph is closest in meaning to...", "likely", ["skilled", "appropriate", "eager"]]]}]};
 
 /* ---------- أدوات ---------- */
 const mem = {};
@@ -173,21 +1111,39 @@ function shuffle(arr,rnd){const a=arr.slice();for(let i=a.length-1;i>0;i--){cons
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const app=$("#app");
+const DEF={theme:"auto",size:"m",accent:"green",need:2,syn:true,timer:true,pilot:false};
+let S=Object.assign({},DEF,LS.get("settings",{}));
+const ORIG_THEME=document.documentElement.getAttribute("data-theme");
+function applyS(){const r=document.documentElement;
+  if(S.theme==="auto"){ORIG_THEME?r.setAttribute("data-theme",ORIG_THEME):r.removeAttribute("data-theme")}else r.setAttribute("data-theme",S.theme);
+  r.setAttribute("data-size",S.size);r.setAttribute("data-accent",S.accent);if(typeof renderThemeBtn==="function")renderThemeBtn()}
+applyS();
 let view="home";
 
-function renderNav(){
-  const items=[["home","الرئيسية"],["dict","القاموس"],["exams","الامتحانات"]];
+function effTheme(){const a=document.documentElement.getAttribute("data-theme");if(a==="dark"||a==="light")return a;try{return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){return"light"}}
+function renderThemeBtn(){const b=$("#thbtn");if(b)b.textContent=effTheme()==="dark"?"وضع فاتح":"وضع داكن"}
+function renderNav(){renderThemeBtn();
+  const items=[["home","الرئيسية"],["dict","القاموس"],["exams","الامتحانات"],["settings","الإعدادات"]];
   $("#nav").innerHTML=items.map(([k,t])=>`<button data-go="${k}" aria-current="${view===k||(k==="exams"&&(view==="exam"||view==="result"))}">${t}</button>`).join("");
 }
 function go(v){
   view=v;renderNav();window.scrollTo(0,0);
   if(timerId&&v!=="exam"){clearInterval(timerId);timerId=null}
-  ({home:renderHome,dict:renderDict,exams:renderExams,exam:renderStage,result:renderResult})[v]();
+  ({home:renderHome,dict:renderDict,exams:renderExams,exam:renderStage,result:renderResult,settings:renderSettings})[v]();
 }
 
 /* ---------- الرئيسية ---------- */
+function scoreChart(hist){
+  const h=hist.slice(-8),W=320,H=140,bw=28,gap=(W-h.length*bw)/(h.length+1);
+  const bars=h.map((x,i)=>{const bh=Math.max(4,(x.total-50)/100*90),X=gap+i*(bw+gap),Y=110-bh;
+    return `<rect x="${X}" y="${Y}" width="${bw}" height="${bh}" rx="4" style="fill:var(--accent)"/><text class="v" x="${X+bw/2}" y="${Y-5}" text-anchor="middle">${x.total}</text><text x="${X+bw/2}" y="126" text-anchor="middle">#${x.n}</text>`}).join("");
+  const y134=110-(134-50)/100*90;
+  return `<section class="card stack"><h2>علاماتك في آخر المحاولات</h2><div style="overflow-x:auto"><svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:520px" role="img" aria-label="علامات آخر الامتحانات">
+    <line x1="0" x2="${W}" y1="${y134}" y2="${y134}" style="stroke:var(--warm)" stroke-dasharray="4 4"/><text x="${W-2}" y="${y134-4}" text-anchor="end">134</text>${bars}</svg></div>
+    <p class="muted">الخط المنقط عند 134، وهو الحد الذي تعتمده مؤسسات كثيرة للإعفاء (تأكد من شرط مؤسستك).</p></section>`;
+}
 function renderHome(){
-  const prog=LS.get("prog",{});const learned=WORDS.filter(w=>(prog[w.id]||0)>=2).length;
+  const prog=LS.get("prog",{});const learned=WORDS.filter(w=>(prog[w.id]||0)>=S.need).length;
   const hist=LS.get("hist",[]);
   const best=hist.length?Math.max(...hist.map(h=>h.total)):null;
   app.innerHTML=`
@@ -200,11 +1156,48 @@ function renderHome(){
     <div class="card"><div class="muted">كلمات محفوظة</div><div class="score-big" style="font-size:2.2rem">${learned}<span class="muted" style="font-size:1rem"> / ${WORDS.length}</span></div></div>
     <div class="card"><div class="muted">أفضل علامة</div><div class="score-big" style="font-size:2.2rem">${best??"—"}</div></div>
   </section>
+  ${hist.length?scoreChart(hist):""}
   <section class="card stack">
     <h2>كيف يعمل الامتحان؟</h2>
-    <p class="muted">ثلاثة أقسام: المفردات، إكمال الجمل والقواعد، واستيعاب المقروء. كل قسم على مراحل: تبدأ بأسئلة متوسطة، فإن أجبت جيدًا تأتيك أسئلة أصعب في المرحلة التالية، وإن تعثرت تأتيك أسهل. العلامة من 50 إلى 150.</p>
-    <p class="note">العلامة تقديرية للتدريب فقط، وطريقة الحساب الحقيقية لدى المركز القطري للامتحانات غير معلنة بالتفصيل. لا يوجد في هذا التطبيق قسم الكتابة ولا الاستماع.</p>
+    <p class="muted">ستة أقسام بنفس ترتيب أمير نت: إكمال جمل، إكمال جمل، استيعاب مقروء، إعادة صياغة، إعادة صياغة، إكمال جمل. القسم الأول متوسط الصعوبة، وبعد كل قسم يُقدَّر مستواك فيأتيك القسم التالي أصعب أو أسهل. العلامة من 50 إلى 150.</p>
+    <p class="note">العلامة تقديرية للتدريب فقط، وطريقة الحساب الحقيقية لدى المركز القطري للامتحانات غير معلنة بالتفصيل. لا يوجد في هذا التطبيق قسم الكتابة ولا الاستماع. القاموس للتدريب على الكلمات فقط، ولا يظهر في الامتحان على شكل أسئلة كلمة ومعناها.</p>
   </section>`;
+}
+
+/* ---------- الإعدادات ---------- */
+let confirmReset="";
+function renderSettings(){
+  const chip=(k,v,t)=>`<button class="chip" data-set="${k}:${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`;
+  const sw=[["green","#0E6B57","أخضر"],["blue","#2455C3","أزرق"],["purple","#6B4BC6","بنفسجي"],["orange","#B4541A","برتقالي"]];
+  const rb=(k,t)=>`<button class="btn small ${confirmReset===k?"danger":"alt"}" data-reset="${k}">${confirmReset===k?"اضغط مرة أخرى للتأكيد":t}</button>`;
+  app.innerHTML=`
+  <section class="card stack"><h2>المظهر</h2>
+    <div class="stack" style="gap:6px"><b>السمة</b><div class="chips">${chip("theme","auto","تلقائي")}${chip("theme","light","فاتح")}${chip("theme","dark","داكن")}</div></div>
+    <div class="stack" style="gap:6px"><b>اللون</b><div class="chips">${sw.map(([k,c,t])=>`<button class="swatch" data-set="accent:${k}" aria-pressed="${S.accent===k}" aria-label="${t}" title="${t}" style="--c:${c}"></button>`).join("")}</div></div>
+    <div class="stack" style="gap:6px"><b>حجم الخط</b><div class="chips">${chip("size","s","صغير")}${chip("size","m","عادي")}${chip("size","l","كبير")}${chip("size","xl","كبير جدًا")}</div></div>
+  </section>
+  <section class="card stack"><h2>القاموس</h2>
+    <div class="stack" style="gap:6px"><b>كم إجابة صحيحة متتالية تجعل الكلمة محفوظة</b><div class="chips">${chip("need",1,"1")}${chip("need",2,"2")}${chip("need",3,"3")}</div></div>
+    <div class="stack" style="gap:6px"><b>عرض المرادف الإنجليزي بعد الإجابة</b><div class="chips">${chip("syn",true,"نعم")}${chip("syn",false,"لا")}</div></div>
+  </section>
+  <section class="card stack"><h2>الامتحان</h2>
+    <div class="stack" style="gap:6px"><b>إظهار المؤقت عند بدء كل قسم</b><div class="chips">${chip("timer",true,"نعم")}${chip("timer",false,"لا")}</div></div>
+    <div class="stack" style="gap:6px"><b>إضافة قسمي البايلوت افتراضيًا</b><div class="chips">${chip("pilot",true,"نعم")}${chip("pilot",false,"لا")}</div></div>
+  </section>
+  <section class="card stack"><h2>بياناتك</h2><p class="muted">كل شيء محفوظ في هذا المتصفح فقط.</p>
+    <div class="row">${rb("words","مسح تقدم الكلمات")}${rb("hist","مسح علامات الامتحانات")}${rb("set","إعادة الإعدادات")}</div></section>`;
+}
+function doSet(k,v){
+  S[k]=v==="true"?true:v==="false"?false:(k==="need"?+v:v);
+  LS.set("settings",S);applyS();if(k==="pilot")pilotOn=S.pilot;renderSettings();
+}
+function doReset(w){
+  if(confirmReset!==w){confirmReset=w;renderSettings();return}
+  confirmReset="";
+  if(w==="words"){LS.set("prog",{});LS.set("mist",{})}
+  else if(w==="hist")LS.set("hist",[]);
+  else{S=Object.assign({},DEF);LS.set("settings",S);applyS();pilotOn=false}
+  renderSettings();
 }
 
 /* ---------- القاموس واللعبة ---------- */
@@ -212,34 +1205,41 @@ let G={filter:"all",cur:null,last:-1,answered:false,streak:0};
 function renderDict(){
   const prog=LS.get("prog",{});const mist=LS.get("mist",{});
   const pool=gamePool();
-  const learned=WORDS.filter(w=>(prog[w.id]||0)>=2).length;
+  const learned=WORDS.filter(w=>(prog[w.id]||0)>=S.need).length;
   const fl=[["all","الكل"],["1","سهلة"],["2","متوسطة"],["3","صعبة"],["new","لم أحفظها بعد"],["mist","أخطائي ("+Object.keys(mist).length+")"]];
   app.innerHTML=`
   <section class="card stack">
     <div class="row between"><h2>لعبة الكلمات</h2><span class="badge">حفظت ${learned} من ${WORDS.length}</span></div>
     <div class="bar" aria-hidden="true"><i style="width:${learned/WORDS.length*100}%"></i></div>
+    <div class="lvbars">${[1,2,3].map(l=>{const t=WORDS.filter(w=>w.lvl===l),k=t.filter(w=>(prog[w.id]||0)>=S.need).length;return `<div><small>${["سهلة","متوسطة","صعبة"][l-1]} · ${k}/${t.length}</small><div class="bar" aria-hidden="true"><i style="width:${k/t.length*100}%"></i></div></div>`}).join("")}</div>
     <div class="chips" role="group" aria-label="اختيار المستوى">${fl.map(([k,t])=>`<button class="chip" data-filter="${k}" aria-pressed="${G.filter===k}">${t}</button>`).join("")}</div>
   </section>
   <section class="card stack" id="gamebox"></section>
-  <section class="card stack"><h3>كل الكلمات</h3><div class="muted">اضغط على المستوى لعرض الكلمات ومعانيها.</div>
-   ${[1,2,3].map(l=>`<details><summary>${["سهلة","متوسطة","صعبة"][l-1]} (${WORDS.filter(w=>w.lvl===l).length})</summary>
-     <div class="stack" style="gap:6px;padding-top:8px">${WORDS.filter(w=>w.lvl===l).map(w=>`<div class="row between"><span class="en"><b>${w.w}</b> <span class="muted">· ${esc(w.syn)}</span></span><span>${w.ar} ${(prog[w.id]||0)>=2?'<span class="ok">✓</span>':''}</span></div>`).join("")}</div></details>`).join("")}
+  <section class="card stack"><h3>كل الكلمات (${WORDS.length})</h3><input class="search en" dir="ltr" id="q" type="search" placeholder="Search a word or Arabic meaning..." autocomplete="off"><div id="wl" class="stack"></div>
   </section>`;
+  renderList();
   if(!pool.length){$("#gamebox").innerHTML=`<p>لا توجد كلمات في هذا الاختيار الآن. ${G.filter==="mist"?"ممتاز، لا أخطاء محفوظة!":"جرّب مستوى آخر."}</p>`;return}
   nextWord();
+}
+function renderList(){
+  const q=($("#q")||{value:""}).value.trim().toLowerCase();const prog=LS.get("prog",{});const box=$("#wl");if(!box)return;
+  const row=w=>`<div class="row between"><span class="en"><b>${w.w}</b> <span class="muted">· ${esc(w.syn)}</span></span><span>${w.ar} ${(prog[w.id]||0)>=S.need?'<span class="ok">✓</span>':''}</span></div>`;
+  if(q){const m=WORDS.filter(w=>w.w.includes(q)||w.syn.toLowerCase().includes(q)||w.ar.includes(q));
+    box.innerHTML=m.length?m.slice(0,80).map(row).join("")+(m.length>80?'<div class="muted">أول 80 نتيجة فقط</div>':""):'<div class="muted">لا توجد نتائج</div>';return}
+  box.innerHTML=[1,2,3].map(l=>`<details><summary>${["سهلة","متوسطة","صعبة"][l-1]} (${WORDS.filter(w=>w.lvl===l).length})</summary><div class="stack" style="gap:6px;padding-top:8px">${WORDS.filter(w=>w.lvl===l).map(row).join("")}</div></details>`).join("");
 }
 function gamePool(){
   const prog=LS.get("prog",{});const mist=LS.get("mist",{});
   return WORDS.filter(w=>{
     if(G.filter==="all")return true;
-    if(G.filter==="new")return(prog[w.id]||0)<2;
+    if(G.filter==="new")return(prog[w.id]||0)<S.need;
     if(G.filter==="mist")return mist[w.id];
     return w.lvl===+G.filter;
   });
 }
 function nextWord(){
   const pool=gamePool();const prog=LS.get("prog",{});
-  const unl=pool.filter(w=>(prog[w.id]||0)<2&&w.id!==G.last);
+  const unl=pool.filter(w=>(prog[w.id]||0)<S.need&&w.id!==G.last);
   const rest=pool.filter(w=>w.id!==G.last);
   const src=(unl.length&&Math.random()<0.75)?unl:(rest.length?rest:pool);
   const w=src[Math.floor(Math.random()*src.length)];
@@ -255,7 +1255,7 @@ function pickWord(id){
   if(G.answered)return;G.answered=true;
   const w=G.cur.w;const ok=id===w.id;
   const prog=LS.get("prog",{});const mist=LS.get("mist",{});
-  if(ok){prog[w.id]=(prog[w.id]||0)+1;G.streak++;if(prog[w.id]>=2)delete mist[w.id]}
+  if(ok){prog[w.id]=(prog[w.id]||0)+1;G.streak++;if(prog[w.id]>=S.need)delete mist[w.id]}
   else{prog[w.id]=0;mist[w.id]=1;G.streak=0}
   LS.set("prog",prog);LS.set("mist",mist);
   document.querySelectorAll("#gamebox .opt").forEach(b=>{
@@ -263,38 +1263,48 @@ function pickWord(id){
     if(bid===w.id)b.classList.add("right");else if(bid===id)b.classList.add("wrong");
   });
   $("#gfb").innerHTML=`<div class="feedback stack" style="gap:6px"><div><span class="${ok?"ok":"no"}">${ok?"صحيح!":"ليست الإجابة الصحيحة"}</span> <b class="en">${w.w}</b> = ${w.ar}</div>
-   <div class="muted en" dir="ltr">Synonym: ${esc(w.syn)}</div></div>
+   ${S.syn?`<div class="muted en" dir="ltr">Synonym: ${esc(w.syn)}</div>`:""}</div>
    <button class="btn" data-next="1">الكلمة التالية</button>`;
 }
 
 /* ---------- قائمة الامتحانات ---------- */
-let pilotOn=false;
+let pilotOn=S.pilot;
 function renderExams(){
   const hist=LS.get("hist",[]);
   app.innerHTML=`
   <section class="card stack">
     <h2>خمسة امتحانات تجريبية</h2>
-    <p class="muted">امتحان تكيفي من ثلاثة أقسام، بنفس أسلوب أمير نت: مراحل تتغير صعوبتها حسب إجابتك. لا يمكن الرجوع إلى قسم انتهى.</p>
-    <label class="toggle" for="pilot"><input type="checkbox" id="pilot" ${pilotOn?"checked":""}><span><b>إضافة أسئلة بايلوت</b><br><span class="muted">أسئلة تجريبية تظهر بين الأسئلة العادية ولا تُحسب في العلامة، مثل الامتحان الحقيقي. تُكشف في صفحة النتيجة.</span></span></label>
+    <p class="muted">نفس هيكل أمير نت الحقيقي كما يصفه موقع المركز القطري للامتحانات (נת"ע): 6 أقسام بالترتيب (إكمال جمل 4 أسئلة، إكمال جمل 4، استيعاب 5 أسئلة، إعادة صياغة 3، إعادة صياغة 3، إكمال جمل 4) وتتغير صعوبة كل قسم حسب عدد إجاباتك الصحيحة: الكل صحيح يرفع الصعوبة كثيرًا، والأداء المتوسط يغيّرها قليلًا، والأخطاء الكثيرة تخفضها.</p>
+    <ul class="muted" style="margin:0;padding-inline-start:20px"><li>سؤال واحد في الشاشة. تنتقل بين أسئلة القسم بالأسهم أو بأرقام الأسئلة وتغيّر إجاباتك كما تشاء.</li><li>الوقت لكل قسم على حدة ولا ينتقل الباقي إلى القسم التالي، وعند انتهائه ينتقل الامتحان تلقائيًا.</li><li>لا يُفتح زر القسم التالي إلا بعد الإجابة عن كل الأسئلة، ولا رجوع إلى قسم انتهى.</li><li>السؤال بلا إجابة يُحسب خطأ فخمّن إذا لم تعرف. ورقة مسودة واحدة فقط ولا قاموس في الامتحان الحقيقي.</li></ul>
+    <label class="toggle" for="pilot"><input type="checkbox" id="pilot" ${pilotOn?"checked":""}><span><b>إضافة أسئلة بايلوت</b><br><span class="muted">قسمان تجريبيان في آخر الامتحان مثل القسمين 7 و8، يُختار نوع كل منهما عشوائيًا من نوعين: قواعد في سياق (4 أسئلة، 4 دقائق) وتكوين كلمات بالكتابة (4 أسئلة، 3 دقائق)، وقد يتكرر النوع. صحيحهما قد يزيد العلامة نقطة أو نقطتين، وخطؤهما لا ينقصها. بلا كتابة ولا استماع.</span></span></label>
   </section>
   <section class="grid">${[1,2,3,4,5].map(n=>{
     const h=hist.filter(x=>x.n===n);const b=h.length?Math.max(...h.map(x=>x.total)):null;
-    return `<div class="card exam-card"><span class="badge">امتحان ${n}</span><div class="muted">${b?`أفضل علامة: <b>${b}</b>`:"لم تجربه بعد"}</div><div class="muted">حوالي 40 دقيقة</div><button class="btn" data-start="${n}">ابدأ</button></div>`}).join("")}
+    return `<div class="card exam-card"><span class="badge">امتحان ${n}</span><div class="muted">${b?`أفضل علامة: <b>${b}</b>`:"لم تجربه بعد"}</div><div class="muted">6 أقسام · 41 دقيقة</div><button class="btn" data-start="${n}">ابدأ</button></div>`}).join("")}
   </section>
   ${hist.length?`<section class="card stack"><h3>آخر المحاولات</h3>${hist.slice(-5).reverse().map(h=>`<div class="row between"><span>امتحان ${h.n} · ${h.date}</span><b>${h.total}</b></div>`).join("")}</section>`:""}`;
 }
 
-/* ---------- محرك الامتحان التكيفي ---------- */
+/* ---------- محرك الامتحان التكيفي (التكيف على مستوى القسم كما في أمير نت) ---------- */
+function assignD(pool){[1,2,3,4,5].forEach(l=>{const it=pool.filter(x=>x.lvl===l).sort((a,b)=>a.q.length-b.q.length);it.forEach((x,i)=>{x.d=l-0.5+(i+0.5)/it.length})})}
+assignD(SC);assignD(RE);GR.forEach(x=>x.d=2);
 let E=null,timerId=null;
-const SECS=[
-  {key:"v",name:"المفردات",stages:[5,5,5],mins:10},
-  {key:"s",name:"إكمال الجمل والقواعد",stages:[4,4,4],mins:12},
-  {key:"r",name:"استيعاب المقروء",stages:[3,3],mins:15}
+const PLAN=[
+  {key:"s",ar:"إكمال الجمل",en:"Sentence Completion",n:4,mins:4},
+  {key:"s",ar:"إكمال الجمل",en:"Sentence Completion",n:4,mins:4},
+  {key:"r",ar:"استيعاب المقروء",en:"Reading Comprehension",n:5,mins:15},
+  {key:"e",ar:"إعادة الصياغة",en:"Restatement",n:3,mins:6},
+  {key:"e",ar:"إعادة الصياغة",en:"Restatement",n:3,mins:6},
+  {key:"s",ar:"إكمال الجمل",en:"Sentence Completion",n:4,mins:4}
 ];
+const PIL_G={key:"g",ar:"قواعد في سياق",en:"Grammar in Context",n:4,mins:4,pilot:true,instr:"Each sentence has a missing part. For each sentence, choose the answer that best completes the sentence."};
+const PIL_W={key:"w",ar:"تكوين كلمات",en:"Word Formation",n:4,mins:3,pilot:true,instr:"In each sentence, use the word given in bold to form a new word that correctly completes the sentence. Write the new word in the blank. Pay attention to spelling and grammar. There may be more than one correct response. Letters only; capitalize the word if it begins the sentence."};
+const pilotPick=()=>Math.random()<0.5?PIL_G:PIL_W;
+const KEYS={s:"إكمال الجمل",r:"استيعاب المقروء",e:"إعادة الصياغة"};
 function startExam(n){
-  E={n,pilot:pilotOn,rnd:mulberry32(n*7919+13),used:{v:new Set(),s:new Set(),r:new Set()},
-     sec:0,stage:0,lvl:2,log:{v:[],s:[],r:[]},answers:{v:[],s:[],r:[]},qs:null,warned:false,t0:Date.now()};
-  buildStage();go("exam");
+  E={n,hideTimer:!S.timer,pilot:pilotOn,rnd:mulberry32(n*7919+13),used:{s:new Set(),e:new Set(),r:new Set(),g:new Set(),w:new Set()},
+     secs:PLAN.concat(pilotOn?[pilotPick(),pilotPick()]:[]),i:0,lvl:2.5,log:[],hist:[],qs:null,cur:null,warned:false};
+  buildSection();go("exam");
 }
 function pickItems(pool,lvl,n,used,rnd){
   const order=[lvl,...[1,2,3].filter(x=>x!==lvl).sort((a,b)=>Math.abs(a-lvl)-Math.abs(b-lvl))];
@@ -306,89 +1316,122 @@ function pickItems(pool,lvl,n,used,rnd){
   }
   return out;
 }
-function mkVocabQ(w,rnd,pilot){
-  const d=shuffle(WORDS.filter(x=>x.id!==w.id&&x.lvl===w.lvl&&x.syn!==w.syn),rnd).slice(0,3);
-  const opts=shuffle([w.syn,...d.map(x=>x.syn)],rnd);
-  return{type:"v",lvl:w.lvl,pilot,prompt:`The word <b>"${w.w}"</b> is closest in meaning to:`,opts,ans:opts.indexOf(w.syn),word:w};
-}
-function mkScQ(s,rnd,pilot){
-  const opts=shuffle([s.ans,...s.wrong],rnd);
-  return{type:"s",lvl:s.lvl,pilot,prompt:esc(s.q).replace("____","<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>"),opts,ans:opts.indexOf(s.ans)};
-}
-function buildStage(){
-  const sec=SECS[E.sec],n=sec.stages[E.stage],lvl=E.lvl,rnd=E.rnd;
-  let qs=[],passage=null;
-  if(sec.key==="v"){
-    qs=pickItems(WORDS,lvl,n,E.used.v,rnd).map(w=>mkVocabQ(w,rnd,false));
-    if(E.pilot&&E.stage===1)qs.push(...pickItems(WORDS,2,2,E.used.v,rnd).map(w=>mkVocabQ(w,rnd,true)));
-  }else if(sec.key==="s"){
-    qs=pickItems(SC,lvl,n,E.used.s,rnd).map(s=>mkScQ(s,rnd,false));
-    if(E.pilot&&E.stage===1)qs.push(...pickItems(SC,2,2,E.used.s,rnd).map(s=>mkScQ(s,rnd,true)));
-  }else{
-    const list=PASS[lvl];const p=list[(E.n+E.stage)%list.length];
-    passage=p.t;
-    qs=p.qs.map(r=>{const opts=shuffle([r[1],...r[2]],rnd);return{type:"r",lvl,pilot:false,prompt:esc(r[0]),opts,ans:opts.indexOf(r[1])}});
+function pickByTheta(pool,n,used,rnd){
+  const out=[];
+  for(let i=0;i<n;i++){
+    const t=E.lvl+0.6*((n>1?i/(n-1):0.5)-0.5);let best=null,bd=99;
+    pool.forEach(x=>{if(used.has(x.id))return;const dd=Math.abs(x.d-t)+rnd()*0.3;if(dd<bd){bd=dd;best=x}});
+    if(best){used.add(best.id);out.push(best)}
   }
-  E.qs=qs;E.passage=passage;E.cur=new Array(qs.length).fill(-1);E.warned=false;
-  if(E.stage===0)E.secStart=Date.now();
+  return out.sort((a,b)=>a.d-b.d);
+}
+function levelsFor(n){const th=E.lvl,lo=Math.min(3,Math.floor(th)),hi=Math.min(3,lo+1),f=th-lo;const nh=Math.round(n*f);return Array.from({length:n},(_,i)=>i<n-nh?lo:hi)}
+function pickMixed(pool,n,used,rnd){const out=[];levelsFor(n).forEach(l=>out.push(...pickItems(pool,l,1,used,rnd)));return out}
+function mkQ(it,rnd,type){
+  const opts=shuffle([it.ans,...it.wrong],rnd);
+  const prompt=type==="e"?`Which sentence is closest in meaning to:<br><b>"${esc(it.q)}"</b>`
+    :esc(it.q).replace(/____/g,"<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>");
+  const d=it.d||2;return{raw:it.q,lvl:it.lvl,d,w:Math.min(5,Math.max(1,d)),prompt,opts,ans:opts.indexOf(it.ans),type};
+}
+function buildSection(){
+  const sec=E.secs[E.i],rnd=E.rnd;let qs=[],passage=null;
+  if(sec.key==="s")qs=pickByTheta(SC,sec.n,E.used.s,rnd).map(x=>mkQ(x,rnd,"s"));
+  else if(sec.key==="e")qs=pickByTheta(RE,sec.n,E.used.e,rnd).map(x=>mkQ(x,rnd,"e"));
+  else if(sec.key==="w")qs=pickItems(WF,2,sec.n,E.used.w,rnd).map(x=>({lvl:2,type:"w",prompt:esc(x.q).replace("____","<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> <b class=\"base\">"+x.base+"</b>"),base:x.base,acc:x.acc,cap:x.cap,ans:x.acc[0],opts:[],d:2,w:2}));
+  else if(sec.key==="g")qs=pickItems(GR,2,sec.n,E.used.g,rnd).map(x=>mkQ(x,rnd,"g"));
+  else{
+    let bestP=null,bd=99;
+    [1,2,3,4,5].forEach(l=>PASS[l].forEach((pp,k)=>{if(E.used.r.has(l+"-"+k))return;const dd=Math.abs(l-E.lvl)+rnd()*0.4;if(dd<bd){bd=dd;bestP={p:pp,k,l}}}));
+    if(!bestP)bestP={p:PASS[2][0],k:0,l:2};
+    const rl=bestP.l,p=bestP.p;E.used.r.add(rl+"-"+bestP.k);
+    passage=p.t;
+    qs=p.qs.slice(0,sec.n).map(r=>{const opts=shuffle([r[1],...r[2]],rnd);return{lvl:rl,d:rl,w:rl,prompt:esc(r[0]),opts,ans:opts.indexOf(r[1]),type:"r"}});
+  }
+  E.qs=qs;E.passage=passage;E.cur=new Array(qs.length).fill(sec.key==="w"?"":-1);E.warned=false;E.lvlNow=E.lvl;E.secStart=Date.now();
 }
 function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function renderStage(){
-  const sec=SECS[E.sec];
-  const isLast=E.stage===sec.stages.length-1;
+  const sec=E.secs[E.i];const last=E.i===E.secs.length-1;
+  E.qi=0;if(!E.flag||E.flagSec!==E.i){E.flag=new Array(E.qs.length).fill(false);E.flagSec=E.i}
   app.innerHTML=`
-  <section class="card stack">
-    <div class="row between"><div><span class="badge">امتحان ${E.n}</span> <b>${sec.name}</b></div><div class="timer" id="tm"></div></div>
-    <div class="row between muted"><span>القسم ${E.sec+1} من 3 · المرحلة ${E.stage+1} من ${sec.stages.length}</span><span>الوقت المقترح للقسم: ${sec.mins} دقيقة</span></div>
-    <div class="bar" aria-hidden="true"><i style="width:${(E.sec+(E.stage/sec.stages.length))/3*100}%"></i></div>
+  <section class="card stack examhead">
+    <div class="row between"><div><span class="badge">امتحان ${E.n}</span> <b>${sec.ar}</b> <span class="muted en" dir="ltr">${sec.en}</span></div>
+      <div class="row"><span class="timer" id="tm"></span><button class="chip" data-timer="1" id="tmbtn">إخفاء الوقت</button></div></div>
+    <div class="row between muted"><span>القسم ${E.i+1} من ${E.secs.length}</span><span>وقت القسم: ${sec.mins} دقائق</span></div>
+    <div class="bar" aria-hidden="true"><i style="width:${E.i/E.secs.length*100}%"></i></div>
   </section>
   <section class="card stack">
-    ${E.passage?`<div class="passage en" dir="ltr">${esc(E.passage)}</div>`:""}
-    ${E.qs.map((q,i)=>`<div class="q"><div class="qtext en" dir="ltr"><span class="muted">${i+1}.</span> ${q.prompt}</div>
-      <div class="opts">${q.opts.map((o,j)=>`<button class="opt en ${E.cur[i]===j?"sel":""}" data-ans="${i}:${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
-    <div id="warn" class="note" hidden></div>
-    <button class="btn" data-submit="1">${isLast&&E.sec===2?"إنهاء الامتحان":isLast?"إنهاء القسم":"المرحلة التالية"}</button>
+    <div class="qnav" id="qnav" role="group" aria-label="أسئلة القسم"></div>
+    <div id="qarea"></div>
+    <div class="row between">
+      <button class="btn alt" data-prev="1" id="bprev">السابق</button>
+      <button class="chip" data-flag="1" id="bflag">علّم للمراجعة</button>
+      <button class="btn" data-nextq="1" id="bnext">التالي</button>
+    </div>
+  </section>
+  <section class="card stack">
+    <button class="btn" data-submit="1" id="finish">${last?"إنهاء الامتحان":"القسم التالي"}</button>
+    <p class="muted" id="fhint"></p>
   </section>`;
-  tick();if(timerId)clearInterval(timerId);timerId=setInterval(tick,1000);
+  drawQ();tick();if(timerId)clearInterval(timerId);timerId=setInterval(tick,1000);
+}
+function isAns(i){return !(E.cur[i]===-1||E.cur[i]==="")}
+function updateNav(){
+  $("#qnav").innerHTML=E.qs.map((q,i)=>`<button class="qn ${i===E.qi?"cur":""} ${isAns(i)?"done":""} ${E.flag[i]?"flag":""}" data-goq="${i}" aria-label="سؤال ${i+1}">${i+1}</button>`).join("");
+  const all=E.qs.every((q,i)=>isAns(i));
+  $("#finish").disabled=!all;
+  const un=E.qs.filter((q,i)=>!isAns(i)).length;
+  $("#fhint").textContent=all?"يمكنك الانتقال الآن. بعد ذلك لا يمكنك الرجوع إلى هذا القسم.":`يُفعَّل الزر بعد الإجابة عن كل الأسئلة (بقي ${un}). إذا انتهى الوقت ينتقل الامتحان تلقائيًا والسؤال بلا إجابة يُحسب خطأ.`;
+  $("#bprev").disabled=E.qi===0;$("#bnext").disabled=E.qi===E.qs.length-1;
+  $("#bflag").setAttribute("aria-pressed",E.flag[E.qi]);$("#bflag").textContent=E.flag[E.qi]?"إزالة العلامة":"علّم للمراجعة";
+}
+function drawQ(){
+  const i=E.qi,q=E.qs[i],cur=E.cur[i];
+  let head;
+  if(q.type==="s"||q.type==="g"){
+    let k=0;const parts=(typeof cur==="number"&&cur>=0)?q.opts[cur].split(" ... "):[];
+    head=esc(q.raw).replace(/____/g,()=>{const t=parts[k++];return t?`<u><b>${esc(t)}</b></u>`:"<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>"});
+  }else head=q.prompt;
+  const body=`<div class="q" style="border:0;padding:0"><div class="qtext en" dir="ltr"><span class="muted">${i+1}.</span> ${head}</div>
+    ${q.type==="w"?`<input class="wf en" dir="ltr" id="wf" data-wf="${i}" value="${esc(cur)}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word">`
+    :`<div class="opts">${q.opts.map((o,j)=>`<button class="opt en ${cur===j?"sel":""}" data-ans="${i}:${j}">${esc(o)}</button>`).join("")}</div>`}</div>`;
+  const ins=E.secs[E.i].instr?`<p class="note en" dir="ltr">${esc(E.secs[E.i].instr)}</p>`:"";
+  $("#qarea").innerHTML=ins+(E.passage?`<div class="split"><div class="passage en" dir="ltr">${esc(E.passage).split("\n\n").map(p=>`<p>${p}</p>`).join("")}</div>${body}</div>`:body);
+  updateNav();
 }
 function tick(){
   const el=$("#tm");if(!el)return;
-  const left=SECS[E.sec].mins*60000-(Date.now()-E.secStart);
-  el.textContent=left>=0?fmt(left):"+"+fmt(-left);
-  el.style.color=left<0?"var(--bad)":"var(--warm)";
+  const left=E.secs[E.i].mins*60000-(Date.now()-E.secStart);
+  if(left<=0){clearInterval(timerId);timerId=null;submitStage(true);return}
+  el.textContent=E.hideTimer?"":fmt(left);
+  el.style.color=left<60000?"var(--bad)":"var(--warm)";
+  const b=$("#tmbtn");if(b)b.textContent=E.hideTimer?"إظهار الوقت":"إخفاء الوقت";
 }
-function pickAns(i,j){
-  E.cur[i]=j;
-  document.querySelectorAll(`[data-ans^="${i}:"]`).forEach(b=>b.classList.toggle("sel",b.dataset.ans===`${i}:${j}`));
+function pickAns(i,j){E.cur[i]=j;drawQ()}
+function submitStage(force){
+  const un=E.qs.filter((q,i)=>!isAns(i)).length;
+  if(un&&!force)return;
+  if(timerId){clearInterval(timerId);timerId=null}
+  const sec=E.secs[E.i];let right=0,pts=0;
+  E.qs.forEach((q,i)=>{if(q.type==="w"?wfOK(q,E.cur[i]):E.cur[i]===q.ans){right++;pts+=(q.w||2)}});
+  const avg=E.qs.reduce((a,q)=>a+(q.d||2),0)/E.qs.length;
+  E.log.push({key:sec.key,pilot:!!sec.pilot,lvl:E.lvlNow,avg,pts,n:E.qs.length,right});
+  E.hist.push({sec,qs:E.qs,cur:E.cur.slice()});
+  if(!sec.pilot){const r=right/E.qs.length;E.lvl=Math.max(0.6,Math.min(5.4,E.lvl+(r-0.5)*2.4))}
+  E.i++;
+  if(E.i>=E.secs.length){finishExam();return}
+  buildSection();window.scrollTo(0,0);go("exam");
 }
-function submitStage(){
-  const un=E.cur.filter(x=>x<0).length;
-  if(un&&!E.warned){E.warned=true;const w=$("#warn");w.hidden=false;w.textContent=`لديك ${un} سؤال بدون إجابة، وسيُحتسب خطأ. اضغط الزر مرة أخرى للمتابعة.`;return}
-  const sec=SECS[E.sec];
-  let right=0,total=0;
-  E.qs.forEach((q,i)=>{if(q.pilot)return;total++;if(E.cur[i]===q.ans)right++});
-  E.log[sec.key].push({lvl:E.lvl,n:total,right});
-  E.answers[sec.key].push({qs:E.qs,cur:E.cur.slice(),passage:E.passage,lvl:E.lvl});
-  const ratio=right/total;
-  if(sec.key==="r")E.lvl=ratio>=0.66?3:1;
-  else E.lvl=ratio>=0.7?Math.min(3,E.lvl+1):(ratio<0.4?Math.max(1,E.lvl-1):E.lvl);
-  E.stage++;
-  if(E.stage>=sec.stages.length){E.sec++;E.stage=0;E.lvl=2}
-  if(E.sec>=SECS.length){finishExam();return}
-  buildStage();
-  if(E.stage===0){showBreak()}else go("exam");
-}
-function showBreak(){
-  clearInterval(timerId);timerId=null;
-  const prev=SECS[E.sec-1],next=SECS[E.sec];
-  app.innerHTML=`<section class="card stack"><h2>انتهى قسم ${prev.name}</h2><p class="muted">لا يمكنك الرجوع إليه. القسم التالي: <b>${next.name}</b> (${next.mins} دقيقة مقترحة).</p><button class="btn" data-continue="1">ابدأ القسم التالي</button></section>`;
-  window.scrollTo(0,0);
-}
-function secScore(key){
-  const sec=SECS.find(s=>s.key===key);const L=E.log[key];
-  let pts=0,max=0;
-  L.forEach((st,i)=>{pts+=st.right*st.lvl;max+=st.n*(i===0?2:3)});
-  return{score:Math.round(50+100*pts/max),right:L.reduce((a,b)=>a+b.right,0),n:L.reduce((a,b)=>a+b.n,0)};
+function calc(){
+  const by={s:{r:0,n:0},r:{r:0,n:0},e:{r:0,n:0}};let num=0,den=0,k=0,pr=0,pn=0;
+  E.log.forEach(l=>{
+    if(l.pilot){pr+=l.right;pn+=l.n;return}
+    by[l.key].r+=l.right;by[l.key].n+=l.n;
+    const r=l.right/l.n,th=Math.max(0.6,Math.min(5.4,l.avg+(r-0.5)*2));
+    const wt=l.n*(1+0.3*k);num+=wt*th;den+=wt;k++;
+  });
+  const A=num/den,bonus=pn?Math.round(2*pr/pn):0;
+  return{total:Math.min(150,Math.round(50+100*(A-0.6)/4.8)+bonus),by,bonus,A};
 }
 function bandOf(t){
   if(t>=134)return"مستوى مرتفع جدًا (قريب من حد الإعفاء المعتاد، تأكد من شرط مؤسستك)";
@@ -398,35 +1441,30 @@ function bandOf(t){
 }
 function finishExam(){
   clearInterval(timerId);timerId=null;
-  const R={};SECS.forEach(s=>R[s.key]=secScore(s.key));
-  E.res=R;E.total=Math.round((R.v.score+R.s.score+R.r.score)/3);
+  const c=calc();E.total=c.total;E.by=c.by;E.bonus=c.bonus;
   const hist=LS.get("hist",[]);
-  hist.push({n:E.n,total:E.total,date:new Date().toLocaleDateString("ar",{day:"numeric",month:"numeric"}),v:R.v.score,s:R.s.score,r:R.r.score});
+  hist.push({n:E.n,total:E.total,date:new Date().toLocaleDateString("ar",{day:"numeric",month:"numeric"})});
   LS.set("hist",hist.slice(-30));
-  const mist=LS.get("mist",{});
-  E.answers.v.forEach(st=>st.qs.forEach((q,i)=>{if(!q.pilot&&st.cur[i]!==q.ans&&q.word)mist[q.word.id]=1}));
-  LS.set("mist",mist);
   go("result");
 }
 function renderResult(){
-  const R=E.res;
-  const pilotCount=SECS.reduce((a,s)=>a+E.answers[s.key].reduce((b,st)=>b+st.qs.filter(q=>q.pilot).length,0),0);
-  const review=SECS.map(s=>`<details><summary>مراجعة ${s.name} · ${R[s.key].right} من ${R[s.key].n}</summary><div class="stack" style="gap:14px;padding-top:10px">
-    ${E.answers[s.key].map(st=>st.qs.map((q,i)=>{
-      const mine=st.cur[i];const ok=mine===q.ans;
-      return `<div class="en" dir="ltr"><div>${q.pilot?'<span class="badge">Pilot</span> ':""}${q.prompt}</div>
-      <div>${ok?'<span class="ok">✓</span>':'<span class="no">✗</span>'} ${mine>=0?"Your answer: "+esc(q.opts[mine]):"No answer"}${ok?"":` · <b>Correct: ${esc(q.opts[q.ans])}</b>`}</div>
-      ${q.word?`<div class="muted">${q.word.w} = ${q.word.ar}</div>`:""}</div>`}).join("")).join("")}
+  const pilotSecs=E.hist.filter(h=>h.sec.pilot);
+  const lv=["","سهل","متوسط","صعب"];
+  const review=E.hist.map((h,k)=>`<details><summary>القسم ${k+1} · ${h.sec.ar} · صعوبة ${E.log[k].avg.toFixed(1)} · ${E.log[k].right} من ${E.log[k].n}${h.sec.pilot?" (بايلوت، لم يُحسب)":""}</summary><div class="stack" style="gap:14px;padding-top:10px">
+    ${h.qs.map((q,i)=>{const mine=h.cur[i];const ok=q.type==="w"?wfOK(q,mine):mine===q.ans;
+      return `<div class="en" dir="ltr"><div>${q.prompt}</div>
+      ${q.type==="w"?`<div>${ok?'<span class="ok">✓</span>':'<span class="no">✗</span>'} Your answer: ${esc(mine||"—")}${ok?"":` · <b>Correct: ${esc(q.acc.join(" / "))}</b>`}</div></div>`:`<div>${ok?'<span class="ok">✓</span>':'<span class="no">✗</span>'} ${mine>=0?"Your answer: "+esc(q.opts[mine]):"No answer"}${ok?"":` · <b>Correct: ${esc(q.opts[q.ans])}</b>`}</div></div>`}`}).join("")}
   </div></details>`).join("");
   app.innerHTML=`
   <section class="card stack" style="text-align:center">
     <div class="muted">علامتك التقديرية في الامتحان ${E.n}</div>
     <div class="score-big">${E.total}</div>
     <div>${bandOf(E.total)}</div>
-    <div class="sec-scores">${SECS.map(s=>`<div><span class="muted">${s.name}</span><b>${R[s.key].score}</b><span class="muted">${R[s.key].right} من ${R[s.key].n} صحيحة</span></div>`).join("")}</div>
-    <p class="note" style="text-align:start">العلامة من 50 إلى 150، وتزيد إذا وصلت إلى مراحل أصعب وأجبت عنها صحيحًا. هذا حساب تقريبي للتدريب وليس العلامة الرسمية.</p>
-    ${E.pilot?`<p class="muted">كانت هناك ${pilotCount} أسئلة بايلوت لم تُحسب في العلامة.</p>`:""}
-    <div class="row" style="justify-content:center"><button class="btn" data-go="exams">امتحان آخر</button><button class="btn alt" data-go="dict">راجع كلماتي الخاطئة</button></div>
+    <div class="muted">مسار الصعوبة بين الأقسام: ${E.log.filter(l=>!l.pilot).map(l=>l.avg.toFixed(1)).join(" ← ")}</div>
+    <div class="sec-scores">${["s","r","e"].map(k=>`<div><span class="muted">${KEYS[k]}</span><b>${E.by[k].r}/${E.by[k].n}</b><span class="muted">إجابات صحيحة</span></div>`).join("")}</div>
+    <p class="note" style="text-align:start">العلامة من 50 إلى 150. تزيد إذا وصلت إلى أقسام أصعب وأجبت عنها صحيحًا، ولا تتأثر بعدد الأسئلة وحده. هذا حساب تقريبي للتدريب وليس العلامة الرسمية.</p>
+    ${pilotSecs.length?`<p class="muted">القسمان 7 و8 كانا تجريبيين (بايلوت). الإجابات الصحيحة فيهما أضافت لعلامتك ${E.bonus} من نقطتين كحد أقصى، والخطأ لا يخفض العلامة، كما في الامتحان الحقيقي.</p>`:""}
+    <div class="row" style="justify-content:center"><button class="btn" data-go="exams">امتحان آخر</button><button class="btn alt" data-go="dict">افتح القاموس</button></div>
   </section>
   <section class="card stack">${review}</section>`;
 }
@@ -435,17 +1473,29 @@ function renderResult(){
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   const d=t.dataset;
-  if(d.go){if(d.go==="dict"&&t.closest("#app")&&view==="result")G.filter="mist";go(d.go)}
+  if(d.go)go(d.go);
   else if(d.filter){G.filter=d.filter;G.streak=0;renderDict()}
   else if(d.pick!==undefined)pickWord(+d.pick);
   else if(d.next)nextWord();
   else if(d.start)startExam(+d.start);
   else if(d.ans){const[i,j]=d.ans.split(":").map(Number);pickAns(i,j)}
-  else if(d.submit)submitStage();
-  else if(d.continue){E.secStart=Date.now();go("exam")}
+  else if(d.submit)submitStage(false);
+  else if(d.toggletheme){S.theme=effTheme()==="dark"?"light":"dark";LS.set("settings",S);applyS();renderThemeBtn();if(view==="settings")renderSettings()}
+  else if(d.set){const[k,v]=d.set.split(":");doSet(k,v)}
+  else if(d.reset)doReset(d.reset)
+  else if(d.prev){E.qi=Math.max(0,E.qi-1);drawQ()}
+  else if(d.nextq){E.qi=Math.min(E.qs.length-1,E.qi+1);drawQ()}
+  else if(d.goq!==undefined){E.qi=+d.goq;drawQ()}
+  else if(d.flag){E.flag[E.qi]=!E.flag[E.qi];updateNav()}
+  else if(d.timer){E.hideTimer=!E.hideTimer;tick()}
+  
 });
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.wf;if(k!==undefined&&E){E.cur[+k]=e.target.value;updateNav();}if(e.target.id==="q")renderList()});
 document.addEventListener("change",e=>{if(e.target.id==="pilot")pilotOn=e.target.checked});
 go("home");
 </script>
+
+</body>
+</html>
 
 </body></html>
