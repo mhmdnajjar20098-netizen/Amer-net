@@ -130,6 +130,21 @@ textarea.essay{width:100%;min-height:240px;padding:12px;border:1px solid var(--l
 .seg button[aria-pressed="true"] .t::before{content:"✓ ";color:var(--accent)}
 @media (max-width:360px){.seg{grid-template-columns:1fr}}
 .lbr{padding:8px 10px;border-radius:10px;border:1px solid var(--line)}.lbr.me{background:var(--soft);border-color:var(--accent)}
+.ptsbar{display:grid;gap:6px;padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.ptsbar .star{font-size:1.3rem}.ptsbar b#ptsv{font-size:1.6rem}
+.bump{display:inline-block;animation:bump .45s ease}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5);color:var(--accent)}100%{transform:scale(1)}}
+.pfx{position:fixed;z-index:90;pointer-events:none;font-weight:800;font-size:1.6rem;color:var(--accent);text-shadow:0 1px 6px rgba(0,0,0,.25);animation:pfx 1.2s ease-out forwards}
+@keyframes pfx{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1;transform:translate(-50%,-80%) scale(1.3)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
+.cf{position:fixed;z-index:92;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cf 1.4s ease-out forwards}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;z-index:95;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:tin .35s ease;max-width:92vw;text-align:center}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
+.opt.right{animation:rp .5s ease}
+@keyframes rp{0%{transform:scale(1)}40%{transform:scale(1.04);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent)}100%{transform:scale(1)}}
+.opt.shake{animation:sk .4s ease}
+@keyframes sk{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.pfx,.cf,.bump,.opt.right,.opt.shake,.toast{animation:none}}
 </style>
 </head>
 <body>
@@ -2592,7 +2607,7 @@ function shuffle(arr,rnd){const a=arr.slice();for(let i=a.length-1;i>0;i--){cons
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const app=$("#app");
-const DEF={theme:"light",size:"m",accent:"green",need:2,syn:true,timer:true,pilot:true,pmode:"rand",online:true};
+const DEF={theme:"light",size:"m",accent:"green",need:2,syn:true,timer:true,pilot:true,pmode:"rand",online:true,sound:true};
 const OLD=LS.get("settings",{});
 let S=Object.assign({},DEF,{size:OLD.size||DEF.size,accent:OLD.accent||DEF.accent,need:OLD.need||DEF.need,syn:OLD.syn!==undefined?OLD.syn:true,timer:OLD.timer!==undefined?OLD.timer:true},LS.get("settings2",{}));
 const ORIG_THEME=document.documentElement.getAttribute("data-theme");
@@ -2664,6 +2679,7 @@ function renderSettings(){
   <section class="card stack"><h2>القاموس</h2>
     <div class="stack" style="gap:6px"><b>كم إجابة صحيحة متتالية في الجلسة قبل أن تنتقل الكلمة إلى جدول المراجعة</b><div class="chips">${chip("need",1,"1")}${chip("need",2,"2")}${chip("need",3,"3")}</div></div>
     ${SHARED?`<div class="stack" style="gap:6px"><b>اللعب أونلاين (مشاركة النقاط مع الآخرين)</b><div class="chips">${chip("online",true,"أونلاين")}${chip("online",false,"دون إنترنت")}</div></div>`:""}
+    <div class="stack" style="gap:6px"><b>أصوات اللعب</b><div class="chips">${chip("sound",true,"تشغيل")}${chip("sound",false,"إيقاف")}</div></div>
     <div class="stack" style="gap:6px"><b>عرض المرادف الإنجليزي بعد الإجابة</b><div class="chips">${chip("syn",true,"نعم")}${chip("syn",false,"لا")}</div></div>
   </section>
   <section class="card stack"><h2>الامتحان</h2>
@@ -2808,7 +2824,8 @@ function nextWord(){
   G.cur={w,kind:c.kind,opts:shuffle([w,...others],Math.random)};G.answered=false;G.last=w.id;
   const lab={retry:"إعادة بعد قليل",learn:"كلمة تحتاج تثبيت",review:"مراجعة",new:"كلمة جديدة",extra:"تدريب إضافي"}[c.kind];
   $("#gamebox").innerHTML=`
-    <div class="row between"><span class="badge">${lab}</span><span class="badge">نقاطي: ${PT().total} · تتابع: ${G.streak}</span></div>
+    <div class="row between"><span class="badge">${lab}</span><span class="badge">🔥 تتابع: ${G.streak}</span></div>
+    ${ptsBar()}
     <div class="muted">${G.mode==="syn"?"اختر الكلمة أو العبارة الأقرب في المعنى بالإنجليزية":"اختر المعنى الصحيح"}</div>
     <div class="word en" dir="ltr" style="text-align:center">${G.cur.w.w}</div>
     <div class="opts">${G.cur.opts.map(o=>G.mode==="syn"?`<button class="opt en" dir="ltr" data-pick="${o.id}">${esc(o.syn)}</button>`:`<button class="opt" data-pick="${o.id}">${o.ar}</button>`).join("")}</div>
@@ -2818,7 +2835,7 @@ function pickWord(id){
   if(G.answered)return;G.answered=true;
   const w=G.cur.w;const ok=id===w.id;
   const e=srsAnswer(w,ok);
-  let gain=0;
+  let gain=0;const before=PT().total;
   if(ok){G.streak++;gain=addPts(G.mode)}else G.streak=0;
   if(!ok)G.q.push({id:w.id,left:2+Math.floor(Math.random()*2)});
   else if(e.b===0)G.q.push({id:w.id,left:4+Math.floor(Math.random()*3)});
@@ -2827,9 +2844,10 @@ function pickWord(id){
     if(bid===w.id)b.classList.add("right");else if(bid===id)b.classList.add("wrong");
   });
   const when=e.b===0?"ستعود قريبًا":e.b===1?"تعود بعد 10 دقائق":e.b===2?"تعود غدًا":e.b===3?"تعود بعد 3 أيام":e.b===4?"تعود بعد أسبوع":"تعود بعد 3 أسابيع";
-  $("#gfb").innerHTML=`<div class="feedback stack" style="gap:6px"><div><span class="${ok?"ok":"no"}">${ok?"صحيح!":"ليست الإجابة الصحيحة"}</span> <b class="en">${w.w}</b> = ${w.ar}${gain?` <span class="badge">+${gain} نقطة</span>`:""}</div>
+  $("#gfb").innerHTML=`<div class="feedback stack" style="gap:6px"><div><span class="${ok?"ok":"no"}">${ok?"✅ صحيح!":"❌ ليست الإجابة الصحيحة"}</span> <b class="en">${w.w}</b> = ${w.ar}${gain?` <span class="badge">+${gain} نقطة</span>`:""}</div>
    ${(S.syn||G.mode==="syn")?`<div class="muted en" dir="ltr">Synonym: ${esc(w.syn)}</div>`:""}<div class="muted">${when}</div></div>
    <button class="btn" data-next="1">الكلمة التالية</button>`;
+  reward(ok,gain,before,id);
 }
 
 /* ---------- قائمة الامتحانات ---------- */
@@ -3231,6 +3249,35 @@ async function loadBoard(){
     if(!rows.length){box.innerHTML='<p class="muted">لا أحد في اللوحة بعد. احفظ اسمك والعب لتكون الأول.</p>';return}
     box.innerHTML=rows.map((r,i)=>{const mine=r.id===UID;return `<div class="row between lbr ${mine?"me":""}"><span><b>${i+1}</b> · ${esc(String(r.nick||"بدون اسم").slice(0,20))}${mine?" (أنت)":""}</span><b>${Number(r.pts)||0}</b></div>`}).join("");
   }catch(e){box.innerHTML='<p class="muted">تعذّر تحميل اللوحة الآن. تحقق من الاتصال وحاول مرة أخرى.</p>'}
+}
+
+
+/* ---------- مكافآت اللعب ---------- */
+const GOAL=30;let AC=null;
+function lvlOf(t){let i=0;LEVELS.forEach((l,k)=>{if(t>=l[0])i=k});return i}
+function todayPts(p){return (p.days||{})[new Date().toISOString().slice(0,10)]||0}
+function ptsBar(){
+  const p=PT(),i=lvlOf(p.total),nx=LEVELS[i+1],pct=nx?Math.round(100*(p.total-LEVELS[i][0])/(nx[0]-LEVELS[i][0])):100,td=todayPts(p);
+  return `<div class="ptsbar"><div class="row between"><span><span class="star">⭐</span> <b id="ptsv">${p.total}</b> <small class="muted">نقطة</small></span><small>مستوى: <b>${LEVELS[i][1]}</b></small></div><div class="bar" aria-hidden="true"><i id="ptsfill" style="width:${pct}%"></i></div><div class="row between"><small class="muted" id="ptsnext">${nx?"بقي "+(nx[0]-p.total)+" نقطة للمستوى التالي":"أعلى مستوى!"}</small><small class="muted" id="ptsgoal">🎯 اليوم ${Math.min(td,GOAL)}/${GOAL}</small></div></div>`;
+}
+function floatTxt(btn,txt,cls){if(!btn)return;const r=btn.getBoundingClientRect(),el=document.createElement("div");el.className="pfx "+cls;el.textContent=txt;el.style.left=(r.left+r.width/2)+"px";el.style.top=(r.top+r.height/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
+function confetti(n){const cols=["#f5b700","#e4572e","#17a398","#6a4c93","#3a86ff","#ff6b9d"];for(let k=0;k<(n||26);k++){const el=document.createElement("i");el.className="cf";el.style.background=cols[k%cols.length];el.style.setProperty("--dx",(Math.random()*320-160)+"px");el.style.setProperty("--dy",(Math.random()*-260-60)+"px");el.style.setProperty("--rot",(Math.random()*720-360)+"deg");el.style.left="50%";el.style.top="45%";document.body.appendChild(el);setTimeout(()=>el.remove(),1500)}}
+function toast(t){const el=document.createElement("div");el.className="toast";el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
+function beep(ok){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.connect(g);g.connect(AC.destination);if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.09)}else o.frequency.setValueAtTime(200,t);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.start(t);o.stop(t+.3)}catch(e){}}
+function reward(ok,gain,before,id){
+  const btn=document.querySelector('#gamebox .opt[data-pick="'+id+'"]');
+  beep(ok);
+  if(!ok){if(btn)btn.classList.add("shake");return}
+  floatTxt(btn,"+"+gain+" ⭐","good");
+  const p=PT(),i=lvlOf(p.total),nx=LEVELS[i+1];
+  const v=$("#ptsv");if(v){v.textContent=p.total;v.classList.remove("bump");void v.offsetWidth;v.classList.add("bump")}
+  const f=$("#ptsfill");if(f)f.style.width=(nx?Math.round(100*(p.total-LEVELS[i][0])/(nx[0]-LEVELS[i][0])):100)+"%";
+  const nt=$("#ptsnext");if(nt)nt.textContent=nx?"بقي "+(nx[0]-p.total)+" نقطة للمستوى التالي":"أعلى مستوى!";
+  const gl=$("#ptsgoal");if(gl)gl.textContent="🎯 اليوم "+Math.min(todayPts(p),GOAL)+"/"+GOAL;
+  if(lvlOf(before)<i){confetti(60);toast("🎉 ترقّيت إلى مستوى "+LEVELS[i][1]+"!");return}
+  const dk=new Date().toISOString().slice(0,10);
+  if(todayPts(p)>=GOAL&&p.goalDone!==dk){p.goalDone=dk;LS.set("pts",p);confetti(50);toast("🎯 حققت هدف اليوم: "+GOAL+" نقطة!");return}
+  if([5,10,15,20,30,50].includes(G.streak)){confetti(30);toast("🔥 "+G.streak+" إجابات صحيحة متتالية!")}
 }
 
 /* ---------- ما الجديد ---------- */
