@@ -2678,11 +2678,11 @@ function renderHome(){
     <div class="card"><div class="muted">أفضل علامة</div><div class="score-big" style="font-size:2.2rem">${best??"—"}</div></div>
   </section>
   ${hist.length?scoreChart(hist):""}
-  <section class="card stack">
-    <h2>كيف يعمل الامتحان؟</h2>
+  <details class="card"><summary><b>كيف يعمل الامتحان؟</b></summary><div class="stack" style="padding-top:10px">
+
     <p class="muted">ستة أقسام بنفس ترتيب أمير نت: إكمال جمل، إكمال جمل، استيعاب مقروء، إعادة صياغة، إعادة صياغة، إكمال جمل. القسم الأول متوسط الصعوبة، وبعد كل قسم يُقدَّر مستواك فيأتيك القسم التالي أصعب أو أسهل. العلامة من 50 إلى 150.</p>
     <p class="note">العلامة تقديرية للتدريب فقط، وطريقة الحساب الحقيقية لدى المركز القطري للامتحانات غير معلنة بالتفصيل. في آخر الامتحان تحصل على شرح لكل خطأ. القاموس للتدريب على الكلمات فقط، ولا يظهر في الامتحان على شكل أسئلة كلمة ومعناها.</p>
-  </section>`;
+  </div></details>`;
 }
 
 /* ---------- الإعدادات ---------- */
@@ -3541,36 +3541,35 @@ renderExams=function(){
   app.insertAdjacentHTML("afterbegin",`
   <section class="card stack"><h2>التدريب السريع</h2>
    <div class="grid">
-    <div class="card stack"><b>الامتحان اليومي المصغّر</b><span class="muted">12 سؤالًا في 10 دقائق: إكمال جمل 6، إعادة صياغة 3، قواعد 3. أسئلة جديدة كل يوم ولا تظهر في الامتحانات الكاملة.</span>${d?`<span class="ok">أنجزته اليوم: ${d.right} من ${d.n}</span>`:'<button class="btn small" data-prdaily="1">ابدأ</button>'}</div>
-    <div class="card stack"><b>درّبني على أخطائي</b><span class="muted">أسئلة أخطأت بها في الامتحانات والتدريب. تُزال من القائمة عندما تجيبها صحيحة.</span><span><b>${mq}</b> سؤال محفوظ</span><button class="btn small" data-prmist="1" ${mq?"":"disabled"}>ابدأ</button></div>
+    <div class="card stack"><b>الامتحان اليومي المصغّر</b><span class="muted">12 سؤالًا في 10 دقائق، أسئلة جديدة كل يوم.</span>${d?`<span class="ok">أنجزته اليوم: ${d.right} من ${d.n}</span>`:'<button class="btn small" data-prdaily="1">ابدأ</button>'}</div>
+    <div class="card stack"><b>درّبني على أخطائي</b><span class="muted"><b>${mq}</b> سؤال محفوظ</span><button class="btn small" data-prmist="1" ${mq?"":"disabled"}>ابدأ</button></div>
    </div></section>
-  <section class="card stack"><h2>تدريب على قسم واحد</h2>
+  <details class="card" ${PRS.open?"open":""}><summary><b>تدريب على قسم واحد</b></summary><div class="stack" style="padding-top:10px">
    <p class="muted">أسئلة جديدة غير موجودة في الامتحانات، مع أسئلة من الامتحانات التي حللتها سابقًا فقط. تصحيح فوري وشرح بعد كل سؤال.</p>
    <div class="chips">${Object.keys(PRC).map(k=>`<button class="chip" data-prtype="${k}" aria-pressed="${ty===k}">${PRC[k].ar}</button>`).join("")}</div>
    ${hasDiff?`<div class="stack" style="gap:6px"><b>الصعوبة</b><div class="chips">${PRD.map(x=>`<button class="chip" data-prdiff="${x[0]}" aria-pressed="${PRS.diff===x[0]}">${x[1]}</button>`).join("")}</div></div>`:""}
    <p class="muted">${PRC[ty].n===1?"موضوع واحد":(ty==="r"?"نص واحد و5 أسئلة":ty==="l"?"مجموعة مقاطع مسموعة (صوت المتصفح)":ty==="t"?"4 مقاطع مسموعة":PRC[ty].n+" أسئلة")} · الوقت المقترح ${PRC[ty].mins} دقيقة</p>
-   <button class="btn" data-prstart="1">ابدأ التدريب</button></section>`);
+   <button class="btn" data-prstart="1">ابدأ التدريب</button></div></details>`);
 };
 /* ---- الرئيسية: سلسلة، تذكير، تحليل ---- */
 const _renderHome=renderHome;
 renderHome=function(){
   _renderHome();
   const sr=srsLoad(),dueN=dueList(sr,Date.now()).length,st=streakInfo(),p=PT(),d=dailyDone(),goal=GOALV(),td=todayPts(p);
-  app.insertAdjacentHTML("afterbegin",`<section class="card stack"><div class="row between"><b>🔥 ${st.n?"سلسلتك "+st.n+" "+(st.n<=10?"أيام":"يومًا"):"ابدأ سلسلة أيامك اليوم"}</b><span class="muted">🎯 هدف اليوم ${Math.min(td,goal)}/${goal}</span></div>
-   ${!st.today&&st.n?`<p class="note">لم تتدرّب اليوم بعد. تدرّب دقائق قليلة لتحافظ على السلسلة.</p>`:""}
-   ${dueN?`<div class="row between"><span>📚 لديك <b>${dueN}</b> كلمة بانتظار المراجعة</span><button class="btn small" data-go="dict" data-filter="due">راجعها</button></div>`:""}
-   <div class="row between"><span>${d?`✅ الامتحان اليومي: ${d.right} من ${d.n}`:"📝 الامتحان اليومي المصغّر جاهز (10 دقائق)"}</span>${d?"":'<button class="btn small" data-prdaily="1">ابدأ</button>'}</div></section>`);
+  app.insertAdjacentHTML("afterbegin",`<section class="card stack" style="gap:8px"><div class="row between"><b>🔥 ${st.n?"سلسلتك "+st.n+" "+(st.n<=10?"أيام":"يومًا"):"ابدأ سلسلة أيامك"}</b><span class="muted">🎯 ${Math.min(td,goal)}/${goal}</span></div>
+   ${dueN?`<div class="row between"><span>📚 <b>${dueN}</b> كلمة للمراجعة</span><button class="btn small" data-go="dict" data-filter="due">راجعها</button></div>`:""}
+   <div class="row between"><span>${d?`✅ الامتحان اليومي: ${d.right} من ${d.n}`:"📝 الامتحان اليومي (10 دقائق)"}</span>${d?"":'<button class="btn small" data-prdaily="1">ابدأ</button>'}</div></section>`);
   const stt=LS.get("stats",{t:{},l:{}}),tt=Object.keys(stt.t||{}).filter(k=>stt.t[k].n>0);
   const miss={};Object.keys(sr).forEach(id=>{const e=sr[id];if(e.m>0&&THEME_OF[id])miss[THEME_OF[id]]=(miss[THEME_OF[id]]||0)+e.m});
   const tops=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,3);
   if(!tt.length&&!tops.length)return;
   const pc=a=>Math.round(100*a.r/a.n),row=(lab,a)=>`<div><div class="row between"><span>${lab}</span><span class="muted">${pc(a)}% · ${a.r}/${a.n}</span></div><div class="bar" aria-hidden="true"><i style="width:${pc(a)}%"></i></div></div>`;
   const ranked=tt.filter(k=>stt.t[k].n>=6).sort((a,b)=>pc(stt.t[a])-pc(stt.t[b]));
-  app.insertAdjacentHTML("beforeend",`<section class="card stack"><h2>تحليل نقاط ضعفك</h2>
+  app.insertAdjacentHTML("beforeend",`<details class="card"><summary><b>تحليل نقاط ضعفك</b></summary><div class="stack" style="padding-top:10px">
    ${ranked.length?`<p class="note">أضعف قسم عندك الآن: <b>${TYPE_AR[ranked[0]]}</b> (${pc(stt.t[ranked[0]])}%). <button class="btn small" data-prtype2="${ranked[0]}">تدرّب عليه</button></p>`:'<p class="muted">أجب عن 6 أسئلة على الأقل في كل قسم ليظهر تحديد أضعف قسم.</p>'}
    <div class="stack" style="gap:8px"><b>حسب نوع القسم</b>${tt.map(k=>row(TYPE_AR[k]||k,stt.t[k])).join("")}</div>
    ${Object.keys(stt.l||{}).length?`<div class="stack" style="gap:8px"><b>حسب مستوى الصعوبة</b>${[1,2,3,4,5].filter(l=>stt.l[l]).map(l=>row("المستوى "+l,stt.l[l])).join("")}</div>`:""}
-   ${tops.length?`<div class="stack" style="gap:8px"><b>مجموعات الكلمات التي تخطئ بها أكثر</b>${tops.map(([k,v])=>`<div class="row between"><span>${esc((THEMES.find(x=>x[0]===k)||[0,k])[1])} <span class="muted">(${v} خطأ)</span></span><button class="btn small alt" data-go="dict" data-filter="th:${k}">العب بها</button></div>`).join("")}</div>`:""}</section>`);
+   ${tops.length?`<div class="stack" style="gap:8px"><b>مجموعات الكلمات التي تخطئ بها أكثر</b>${tops.map(([k,v])=>`<div class="row between"><span>${esc((THEMES.find(x=>x[0]===k)||[0,k])[1])} <span class="muted">(${v} خطأ)</span></span><button class="btn small alt" data-go="dict" data-filter="th:${k}">العب بها</button></div>`).join("")}</div>`:""}</div></details>`);
 };
 /* ---- الإعدادات: الهدف والنسخ الاحتياطي والبلاغات ---- */
 const BK_KEYS=["srs","pts","hist","settings2","mistq","stats","seen","daily","reports","act","dused"];
@@ -3602,11 +3601,11 @@ function bkImport(){
 /* ---- أحداث التدريب ---- */
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
-  if(d.prtype){PRS.type=d.prtype;renderExams()}
-  else if(d.prdiff){PRS.diff=d.prdiff;renderExams()}
+  if(d.prtype){PRS.type=d.prtype;PRS.open=true;renderExams()}
+  else if(d.prdiff){PRS.diff=d.prdiff;PRS.open=true;renderExams()}
   else if(d.prstart)startPractice(PRS.type,PRS.diff);
   else if(d.prstart2){PRS.type=d.prstart2;startPractice(PRS.type,PRS.diff)}
-  else if(d.prtype2){PRS.type=d.prtype2;go("exams")}
+  else if(d.prtype2){PRS.type=d.prtype2;PRS.open=true;go("exams")}
   else if(d.prdaily)startDaily();
   else if(d.prmist)startMist();
   else if(d.pa!==undefined)prAnswer(+d.pa);
