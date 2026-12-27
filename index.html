@@ -146,6 +146,7 @@ textarea.essay{width:100%;min-height:240px;padding:12px;border:1px solid var(--l
 @keyframes sk{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.pfx,.cf,.bump,.opt.right,.opt.shake,.toast{animation:none}}
 .rep{margin-top:6px}.repsel{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;max-width:100%}
+details.sub{margin-inline-start:10px}.brbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}.wrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.wrow:last-child{border:0}.wm{text-align:end;font-size:1.05em}.wm.blur{filter:blur(7px);cursor:pointer;user-select:none}
 </style>
 </head>
 <body>
@@ -2646,14 +2647,14 @@ function effTheme(){const a=document.documentElement.getAttribute("data-theme");
 function renderThemeBtn(){const b=$("#thbtn");if(b)b.textContent=effTheme()==="dark"?"وضع فاتح":"وضع داكن"}
 function renderNav(){renderThemeBtn();
   const items=[["home","الرئيسية"],["dict","القاموس"],["board","النقاط"],["exams","الامتحانات"],["settings","الإعدادات"]];
-  $("#nav").innerHTML=items.map(([k,t])=>`<button data-go="${k}" aria-current="${view===k||(k==="exams"&&(view==="exam"||view==="result"||view==="practice"||view==="prresult"))}">${t}</button>`).join("");
+  $("#nav").innerHTML=items.map(([k,t])=>`<button data-go="${k}" aria-current="${view===k||(k==="dict"&&view==="branch")||(k==="exams"&&(view==="exam"||view==="result"||view==="practice"||view==="prresult"))}">${t}</button>`).join("");
 }
 function go(v){
   try{speechSynthesis.cancel()}catch(e){}
   if(typeof PR!=="undefined"&&PR&&v!=="practice"){try{PR.tok++}catch(e){}}
   view=v;renderNav();window.scrollTo(0,0);
   if(timerId&&v!=="exam"){clearInterval(timerId);timerId=null}
-  ({home:renderHome,dict:renderDict,exams:renderExams,exam:renderStage,result:renderResult,settings:renderSettings,board:renderBoard,practice:renderPractice,prresult:renderPrResult})[v]();
+  ({home:renderHome,dict:renderDict,exams:renderExams,exam:renderStage,result:renderResult,settings:renderSettings,board:renderBoard,branch:renderBranch,practice:renderPractice,prresult:renderPrResult})[v]();
 }
 
 /* ---------- الرئيسية ---------- */
@@ -2765,7 +2766,7 @@ function wpick(list,s){
   for(let i=0;i<list.length;i++){t-=ws[i];if(t<=0)return list[i]}
   return list[list.length-1];
 }
-let G={mode:"ar",view:"level",filter:"all",cur:null,last:-1,answered:false,streak:0,q:[]};
+let G={mode:"ar",view:"units",filter:"all",cur:null,last:-1,answered:false,streak:0,q:[]};
 function renderDict(){
   const s=srsLoad(),now=Date.now();
   const learned=WORDS.filter(w=>isLearned(s,w)).length;
@@ -2779,13 +2780,13 @@ function renderDict(){
     <div class="bar" aria-hidden="true"><i style="width:${learned/WORDS.length*100}%"></i></div>
     <div class="row muted"><span>قيد التثبيت: ${inprog}</span><span>·</span><span>تنتظر مراجعتك الآن: <b>${dueN}</b></span></div>
     <div class="lvbars">${[1,2,3].map(l=>{const t=WORDS.filter(w=>w.lvl===l),k=t.filter(w=>isLearned(s,w)).length;return `<div><small>${["سهلة","متوسطة","صعبة"][l-1]} · ${k}/${t.length}</small><div class="bar" aria-hidden="true"><i style="width:${k/t.length*100}%"></i></div></div>`}).join("")}</div>
-    ${G.filter.startsWith("th:")?`<div class="row"><span class="badge">مجموعة: ${(THEMES.find(x=>"th:"+x[0]===G.filter)||[0,""])[1]}</span><button class="chip" data-filter="all">إلغاء</button></div>`:""}<div class="stack" style="gap:6px"><b>اختر نوع اللعبة</b><div class="seg" role="group" aria-label="نوع اللعبة"><button data-mode="ar" aria-pressed="${G.mode!=="syn"}"><span class="t">لعبة 1: المعنى بالعربية</span><span class="d">كلمة إنجليزية، اختر معناها بالعربية</span></button><button data-mode="syn" aria-pressed="${G.mode==="syn"}"><span class="t">لعبة 2: المرادف بالإنجليزية</span><span class="d">كلمة إنجليزية، اختر الأقرب لها بالإنجليزية</span></button></div></div>
+    ${G.filter.startsWith("u:")?`<div class="row"><span class="badge">${uLabel(G.filter)}</span><button class="chip" data-filter="all">إلغاء</button></div>`:""}${G.filter.startsWith("th:")?`<div class="row"><span class="badge">مجموعة: ${(THEMES.find(x=>"th:"+x[0]===G.filter)||[0,""])[1]}</span><button class="chip" data-filter="all">إلغاء</button></div>`:""}<div class="stack" style="gap:6px"><b>اختر نوع اللعبة</b><div class="seg" role="group" aria-label="نوع اللعبة"><button data-mode="ar" aria-pressed="${G.mode!=="syn"}"><span class="t">لعبة 1: المعنى بالعربية</span><span class="d">كلمة إنجليزية، اختر معناها بالعربية</span></button><button data-mode="syn" aria-pressed="${G.mode==="syn"}"><span class="t">لعبة 2: المرادف بالإنجليزية</span><span class="d">كلمة إنجليزية، اختر الأقرب لها بالإنجليزية</span></button></div></div>
     <div class="chips" role="group" aria-label="اختيار المستوى">${fl.map(([k,t])=>`<button class="chip" data-filter="${k}" aria-pressed="${G.filter===k}">${t}</button>`).join("")}</div>
     <p class="note">كيف تعمل المراجعة: الكلمة التي تخطئ بها تعود بسرعة وتتكرر حتى تثبت. الكلمة التي تجيب عنها صحيحًا تعود بعد 10 دقائق ثم يوم ثم 3 أيام ثم أسبوع ثم 3 أسابيع. وتُحسب محفوظة بعد نجاحك في مراجعتين على الأقل. إذا غبت عن التطبيق تعود إليك الكلمات المستحقة تلقائيًا لأنها غالبًا نُسيت.</p>
   </section>
   <section class="card stack" id="gamebox"></section>
   ${connHtml(s)}
-  <section class="card stack"><h3>كل الكلمات (${WORDS.length})</h3><div class="chips" role="group" aria-label="طريقة الترتيب"><button class="chip" data-view="level" aria-pressed="${G.view!=="theme"}">حسب المستوى</button><button class="chip" data-view="theme" aria-pressed="${G.view==="theme"}">حسب المعنى (سيء، خطر، قوة...)</button></div><input class="search en" dir="ltr" id="q" type="search" placeholder="Search a word or Arabic meaning..." autocomplete="off"><div id="wl" class="stack"></div>
+  <section class="card stack"><h3>كل الكلمات (${WORDS.length})</h3><div class="chips" role="group" aria-label="طريقة الترتيب"><button class="chip" data-view="units" aria-pressed="${G.view==="units"}">الوحدات</button><button class="chip" data-view="level" aria-pressed="${G.view==="level"}">حسب المستوى</button><button class="chip" data-view="theme" aria-pressed="${G.view==="theme"}">حسب المعنى (سيء، خطر، قوة...)</button></div><input class="search en" dir="ltr" id="q" type="search" placeholder="Search a word or Arabic meaning..." autocomplete="off"><div id="wl" class="stack"></div>
   </section>`;
   renderList();nextWord();
 }
@@ -2794,11 +2795,50 @@ function connHtml(s){
   return `<section class="card stack"><div class="row between"><h3>كلمات الربط (${CONNSET.size})</h3><button class="btn small" data-filter="conn" data-go="dict">العب بها</button></div><p class="muted">كلمات تربط الجمل وتكشف اتجاه المعنى، وهي مهمة جدًا في إكمال الجمل والاستيعاب. تعلّمها مجموعات: ما يدل على إضافة، وتضاد، وتنازل، وسبب، ونتيجة...</p>${Object.entries(CONN).map(([c,it])=>`<details><summary>${c} (${it.length})</summary><div class="stack" style="gap:6px;padding-top:8px">${it.map(row).join("")}</div></details>`).join("")}</section>`;
 }
 function mark(s,w){const e=s[w.id];if(!e)return"";if(e.b>=3)return'<span class="ok" title="محفوظة">✓</span>';if(e.b>=1)return'<span class="muted" title="قيد التثبيت">◐</span>';return e.m>0?'<span class="no" title="أخطأت بها">✗</span>':'<span class="muted" title="قيد التعلم">○</span>'}
+/* ---------- وحدات القاموس: وحدة = 100 كلمة = 5 فروع × 20 ---------- */
+const UNIT_OF={},UNITS=[];
+(function(){
+  const ti=k=>{const i=THEMES.findIndex(t=>t[0]===k);return i<0?999:i};
+  const ord=WORDS.slice().sort((a,b)=>ti(THEME_OF[a.id])-ti(THEME_OF[b.id])||a.lvl-b.lvl||a.w.localeCompare(b.w));
+  const brs=[];for(let i=0;i*20<ord.length;i++)brs.push(ord.slice(i*20,i*20+20));
+  const full=brs.filter(x=>x.length===20),rest=brs.filter(x=>x.length<20),NU=Math.ceil(full.length/5),L=[];
+  for(let u=0;u<NU;u++)for(let k=u;k<full.length;k+=NU)L.push(full[k]);
+  rest.forEach(x=>L.push(x));
+  for(let u=0;u*5<L.length;u++){
+    const br=L.slice(u*5,u*5+5).map((bw,b)=>{
+      const cnt={};bw.forEach(w=>{const k=THEME_OF[w.id]||"";cnt[k]=(cnt[k]||0)+1;UNIT_OF[w.id]={u:u+1,b:b+1}});
+      const top=Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0][0],th=THEMES.find(t=>t[0]===top);
+      return{n:b+1,words:bw,title:th?th[1]:"متنوعة"};
+    });
+    UNITS.push({n:u+1,words:[].concat(...br.map(b=>b.words)),br});
+  }
+})();
+function unitHtml(s){
+  const lr=a=>a.filter(w=>isLearned(s,w)).length;
+  return UNITS.map(u=>`<details ${G.openU===u.n?"open":""} data-unit="${u.n}"><summary><b>الوحدة ${u.n}</b> <span class="muted">(${lr(u.words)}/${u.words.length})</span></summary><div class="stack" style="gap:8px;padding-top:8px">
+    <button class="btn small" data-filter="u:${u.n}" data-go="dict">العب الوحدة كاملة (${u.words.length})</button>
+    ${u.br.map(b=>`<button class="brbtn" data-br="${u.n}.${b.n}"><span><b>الفرع ${b.n}</b>: ${esc(b.title)}<br><small class="muted en" dir="ltr">${b.words.slice(0,3).map(w=>w.w).join(", ")}...</small></span><span class="muted">${lr(b.words)}/${b.words.length} ‹</span></button>`).join("")}
+  </div></details>`).join("");
+}
+function renderBranch(){
+  const [u,b]=(G.br||"1.1").split(".").map(Number),U=UNITS[u-1],B=U&&U.br[b-1];if(!B){go("dict");return}
+  const s=srsLoad(),lr=B.words.filter(w=>isLearned(s,w)).length;
+  const nb=B.n<U.br.length?`${u}.${B.n+1}`:(u<UNITS.length?`${u+1}.1`:null);
+  app.innerHTML=`<section class="card stack"><button class="chip" data-brback="1">‹ رجوع إلى الوحدات</button>
+    <h2>الوحدة ${u} · الفرع ${b}</h2><div class="muted">${esc(B.title)} · محفوظ ${lr} من ${B.words.length}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${lr/B.words.length*100}%"></i></div>
+    <div class="row"><button class="btn" data-filter="u:${u}.${b}" data-go="dict">العب هذا الفرع</button><button class="chip" data-brhide="1" aria-pressed="${!!G.hide}">${G.hide?"إظهار المعاني":"إخفاء المعاني للاختبار الذاتي"}</button></div>
+    ${G.hide?'<p class="muted">المعاني مخفية. اضغط على أي معنى لتظهره وتتأكد من إجابتك.</p>':'<p class="muted">اقرأ الكلمات الـ 20 مرتين، ثم أخفِ المعاني وحاول تذكّرها، ثم العب الفرع.</p>'}</section>
+   <section class="card stack">${B.words.map(w=>`<div class="wrow"><div class="en" dir="ltr"><b>${w.w}</b><div class="muted">${esc(w.syn)}</div></div><div class="wm ${G.hide?"blur":""}" data-reveal="1">${w.ar} ${mark(s,w)}</div></div>`).join("")}</section>
+   <section class="card stack"><div class="row between"><button class="btn alt" data-brback="1">الوحدات</button>${nb?`<button class="btn" data-br="${nb}">الفرع التالي ›</button>`:""}</div></section>`;
+}
+function uLabel(f){const m=f.slice(2).split(".");return "الوحدة "+m[0]+(m[1]?" · الفرع "+m[1]:"")}
 function renderList(){
   const q=($("#q")||{value:""}).value.trim().toLowerCase();const s=srsLoad();const box=$("#wl");if(!box)return;
   const row=w=>`<div class="row between"><span class="en"><b>${w.w}</b> <span class="muted">· ${esc(w.syn)}</span></span><span>${w.ar} ${mark(s,w)}</span></div>`;
   if(q){const m=WORDS.filter(w=>w.w.includes(q)||w.syn.toLowerCase().includes(q)||w.ar.includes(q));
     box.innerHTML=m.length?m.slice(0,80).map(row).join("")+(m.length>80?'<div class="muted">أول 80 نتيجة فقط</div>':""):'<div class="muted">لا توجد نتائج</div>';return}
+  if(G.view==="units"){box.innerHTML=unitHtml(s);return}
   if(G.view==="theme"){
     box.innerHTML=THEMES.map(([k,t])=>{const ws=WORDS.filter(w=>THEME_OF[w.id]===k).sort((a,b)=>a.w.localeCompare(b.w));if(!ws.length)return"";
       const lr=ws.filter(w=>isLearned(s,w)).length;
@@ -2812,6 +2852,7 @@ function gamePool(){
     if(G.filter==="all")return true;
     if(G.filter==="conn")return CONNSET.has(w.w);
     if(G.filter.startsWith("th:"))return THEME_OF[w.id]===G.filter.slice(3);
+    if(G.filter.startsWith("u:")){const m=G.filter.slice(2).split("."),o=UNIT_OF[w.id];return o.u===+m[0]&&(!m[1]||o.b===+m[1])}
     if(G.filter==="due")return s[w.id]&&s[w.id].due<=now;
     if(G.filter==="new")return !s[w.id];
     if(G.filter==="mist")return s[w.id]&&s[w.id].m>0&&s[w.id].b<3;
@@ -3605,7 +3646,11 @@ function bkImport(){
 }
 /* ---- أحداث التدريب ---- */
 document.addEventListener("click",e=>{
+  const rv=e.target.closest("[data-reveal]");if(rv&&rv.classList.contains("blur")){rv.classList.remove("blur");return}
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.br){G.br=d.br;G.openU=+d.br.split(".")[0];go("branch");return}
+  if(d.brback){G.view="units";go("dict");return}
+  if(d.brhide){G.hide=!G.hide;renderBranch();return}
   if(d.prtype){PRS.type=d.prtype;PRS.open=true;renderExams()}
   else if(d.prdiff){PRS.diff=d.prdiff;PRS.open=true;renderExams()}
   else if(d.prstart)startPractice(PRS.type,PRS.diff);
